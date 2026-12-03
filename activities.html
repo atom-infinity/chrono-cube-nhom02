@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư viện hoạt động trên lớp · Nhóm 02 – Cay 5 môn</title>
+  <meta name="description" content="Thư viện hình ảnh và bài học rút ra từ các hoạt động làm việc nhóm tại lớp của Nhóm 02 – Cay 5 môn: Thử thách Xây cầu giấy, Thử thách Thả trứng và các buổi họp đồ án CHRONO CUBE." />
+  <link rel="icon" type="image/png" href="assets/images/logo-icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="activities">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Trang chủ</a>
+          <span>/</span>
+          <span style="color:var(--text-ice);">Thư viện hoạt động</span>
+        </nav>
+        <h1 class="section-title" style="margin-bottom:12px;">
+          Thư viện hình ảnh <span class="ice">hoạt động trên lớp</span>
+        </h1>
+        <p class="section-desc" style="max-width:760px;">
+          Ghi lại quá trình phối hợp, thử nghiệm và rút ra bài học thực tế của Nhóm 02 – Cay 5 môn qua các thử thách Kỹ năng mềm tại giảng đường và quá trình xây dựng đồ án CHRONO CUBE. Nhấp vào từng ảnh để phóng to xem chi tiết.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div id="activities-page-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.CHRONO_UI.renderActivitiesGallery('activities-page-mount', true);
+    });
+  </script>
+</body>
+</html>

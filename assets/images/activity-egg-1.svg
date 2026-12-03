@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1b32"/><stop offset="100%" stop-color="#182946"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="440" fill="url(#abg)"/>
+  <circle cx="520" cy="90" r="150" fill="#f97316" opacity="0.14"/>
+  <rect x="24" y="22" width="310" height="30" rx="15" fill="rgba(255,255,255,0.08)" stroke="#f97316" stroke-opacity="0.6"/>
+  <text x="40" y="42" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="700">THỬ THÁCH THẢ TRỨNG · THIẾT KẾ</text>
+  <g transform="translate(320,185)" stroke="#f97316" stroke-width="3" fill="none">
+          <polygon points="0,-95 95,0 0,95 -95,0" fill="rgba(249,115,22,0.12)"/>
+          <polygon points="0,-95 55,-55 95,0 55,55 0,95 -55,55 -95,0 -55,-55" stroke="#b7ccf2" stroke-width="2" opacity="0.75"/>
+          <line x1="-95" y1="0" x2="95" y2="0" stroke-dasharray="5 5"/>
+          <line x1="0" y1="-95" x2="0" y2="95" stroke-dasharray="5 5"/>
+          <ellipse cx="0" cy="2" rx="24" ry="32" fill="#f8fafc" stroke="#f6a05c" stroke-width="3"/>
+        </g>
+  <rect x="24" y="348" width="592" height="68" rx="14" fill="rgba(9,14,26,0.78)" stroke="rgba(255,255,255,0.14)"/>
+  <text x="44" y="378" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="700">Khung ống hút đa diện giảm chấn</text>
+  <text x="44" y="401" fill="#8b9cb8" font-family="monospace" font-size="12">Nhóm 02 · Cay 5 môn · Thay bằng ảnh chụp lớp tại assets/images/</text>
+</svg>

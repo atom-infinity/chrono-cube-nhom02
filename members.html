@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thành viên Nhóm 02 – Cay 5 môn · CHRONO CUBE</title>
+  <meta name="description" content="Danh sách tổng quan và hồ sơ chi tiết 5 thành viên Nhóm 02 – Cay 5 môn (Lớp 26C10, ĐH Khoa học Tự nhiên – ĐHQG-HCM)." />
+  <link rel="icon" type="image/png" href="assets/images/logo-icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="members">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Trang chủ</a>
+          <span>/</span>
+          <span style="color:var(--text-ice);">Thành viên</span>
+        </nav>
+        <h1 class="section-title" style="margin-bottom:12px;">
+          05 Thành viên <span class="ice">Nhóm 02 – Cay 5 môn</span>
+        </h1>
+        <p class="section-desc" style="max-width:740px;">
+          Nhấp vào bất kỳ thành viên nào bên dưới để mở trang hồ sơ cá nhân chi tiết gồm ảnh chân dung, thông tin liên hệ, thế mạnh kỹ năng, sở thích, câu châm ngôn và nhiệm vụ cụ thể trong đồ án CHRONO CUBE.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5 Member Cards linking directly to member.html?id=... -->
+    <section class="section section-compact">
+      <div class="container">
+        <div class="members-grid" id="members-directory-grid"></div>
+      </div>
+    </section>
+
+    <!-- Ma trận phân công nhiệm vụ trong đồ án -->
+    <section class="section section-compact reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="dot"></span>Phân công đồ án CHRONO CUBE</span>
+          <h2 class="section-title">Vai trò &amp; Trách nhiệm <span class="warm">chính</span></h2>
+        </div>
+
+        <div class="glass-card" style="overflow-x:auto;">
+          <table class="comm-table">
+            <thead>
+              <tr>
+                <th>Thành viên</th>
+                <th>MSSV</th>
+                <th>Vai trò điều phối</th>
+                <th>Đóng góp nổi bật trong CHRONO CUBE</th>
+                <th>Hồ sơ</th>
+              </tr>
+            </thead>
+            <tbody id="members-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const DATA = window.CHRONO_DATA;
+      const grid = document.getElementById('members-directory-grid');
+      const tbody = document.getElementById('members-matrix-body');
+
+      if (grid) {
+        grid.innerHTML = DATA.members
+          .map(
+            (m) => `
+          <a href="member.html?id=${m.id}" class="glass-card interactive member-card" aria-label="Mở hồ sơ ${m.name}">
+            <div class="member-avatar-wrap">
+              <img src="${m.avatar}" alt="Chân dung ${m.name}" />
+              <span class="member-role-chip" style="--member-accent:${m.accent};">${m.roleShort}</span>
+            </div>
+            <div class="member-body">
+              <span class="member-mssv">MSSV: ${m.mssv}</span>
+              <h2 class="member-name">${m.name}</h2>
+              <p class="member-role-text">${m.roleFull}</p>
+              <div class="member-footer">
+                <span>Mở trang hồ sơ</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        `
+          )
+          .join('');
+      }
+
+      if (tbody) {
+        tbody.innerHTML = DATA.members
+          .map(
+            (m) => `
+          <tr>
+            <td><strong style="color:#ffffff;">${m.name}</strong></td>
+            <td style="font-family:var(--font-mono);color:var(--text-ice);">${m.mssv}</td>
+            <td>${m.roleFull}</td>
+            <td>${m.contributions[0]}</td>
+            <td><a href="member.html?id=${m.id}" class="btn btn-secondary btn-sm">Chi tiết →</a></td>
+          </tr>
+        `
+          )
+          .join('');
+      }
+    });
+  </script>
+</body>
+</html>

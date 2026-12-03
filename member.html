@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ thành viên · Nhóm 02 – Cay 5 môn</title>
+  <meta name="description" content="Trang hồ sơ cá nhân chi tiết của thành viên Nhóm 02 – Cay 5 môn (Đồ án CHRONO CUBE, Lớp 26C10, ĐH KHTN – ĐHQG-HCM)." />
+  <link rel="icon" type="image/png" href="assets/images/logo-icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="members">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Trang chủ</a>
+          <span>/</span>
+          <a href="members.html">Thành viên</a>
+          <span>/</span>
+          <span id="crumb-member-name" style="color:var(--text-ice);">Hồ sơ cá nhân</span>
+        </nav>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div>
+            <h1 class="section-title" id="profile-heading">Hồ sơ thành viên</h1>
+            <p class="section-desc" id="profile-subheading" style="margin-top:6px;"></p>
+          </div>
+          <a href="members.html" class="btn btn-secondary">← Quay lại danh sách 5 thành viên</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="glass-card" id="member-detail-card"></div>
+
+        <!-- Quick switcher bar to jump between all 5 members -->
+        <div style="margin-top:28px;">
+          <h3 style="font-size:0.86rem;font-family:var(--font-mono);text-transform:uppercase;color:var(--text-ice);margin-bottom:12px;">
+            Chuyển nhanh hồ sơ các thành viên khác
+          </h3>
+          <div class="album-tabs" id="member-switcher"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const DATA = window.CHRONO_DATA;
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const idx = Math.max(0, DATA.members.findIndex((x) => x.id === id));
+      const m = DATA.members[idx];
+
+      document.title = `${m.name} (${m.mssv}) · Nhóm 02 – Cay 5 môn`;
+      document.getElementById('crumb-member-name').textContent = m.name;
+      document.getElementById('profile-heading').innerHTML = `${m.name} <span class="ice">· ${m.mssv}</span>`;
+      document.getElementById('profile-subheading').textContent = `${m.roleFull} · Lớp ${m.classCode} · ${DATA.team.school}`;
+
+      const prevMember = DATA.members[(idx - 1 + DATA.members.length) % DATA.members.length];
+      const nextMember = DATA.members[(idx + 1) % DATA.members.length];
+
+      document.getElementById('member-detail-card').innerHTML = `
+        <div class="member-profile-grid" style="padding:32px;">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="border-radius:22px;overflow:hidden;border:2px solid ${m.accent};box-shadow:0 18px 40px rgba(0,0,0,0.45);">
+              <img src="${m.avatar}" alt="Ảnh chân dung chất lượng cao của ${m.name}" style="width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:center 20%;" />
+            </div>
+
+            <div class="admin-item">
+              <span>Họ và tên</span>
+              <strong>${m.name}</strong>
+            </div>
+            <div class="admin-item">
+              <span>MSSV · Lớp</span>
+              <strong>${m.mssv} · ${m.classCode}</strong>
+            </div>
+            <div class="admin-item">
+              <span>Email liên hệ</span>
+              <strong style="font-size:0.84rem;word-break:break-all;">
+                <a href="mailto:${m.email}" style="color:var(--text-ice);">${m.email}</a>
+              </strong>
+            </div>
+            <div class="admin-item">
+              <span>Nhóm · Môn học</span>
+              <strong>${DATA.team.fullName} · ${DATA.team.course}</strong>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:22px;">
+            <div>
+              <span class="eyebrow" style="margin-bottom:12px;">
+                <span class="dot" style="background:${m.accent};box-shadow:0 0 10px ${m.accent};"></span>
+                ${m.roleFull}
+              </span>
+              <h2 style="font-size:1.55rem;font-weight:800;margin-bottom:8px;">Giới thiệu bản thân</h2>
+              <p style="color:var(--text-secondary);font-size:0.98rem;line-height:1.75;">${m.bio}</p>
+            </div>
+
+            <div>
+              <h3 style="font-size:0.82rem;font-family:var(--font-mono);text-transform:uppercase;color:var(--text-ice);margin-bottom:10px;">
+                Câu châm ngôn yêu thích
+              </h3>
+              <blockquote class="quote-box">${m.motto}</blockquote>
+            </div>
+
+            <div>
+              <h3 style="font-size:0.82rem;font-family:var(--font-mono);text-transform:uppercase;color:var(--text-ice);margin-bottom:8px;">
+                Thế mạnh kỹ năng
+              </h3>
+              <div class="skill-tags">
+                ${m.skills.map((s) => `<span class="skill-tag">${s}</span>`).join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size:0.82rem;font-family:var(--font-mono);text-transform:uppercase;color:var(--text-ice);margin-bottom:8px;">
+                Sở thích cá nhân
+              </h3>
+              <ul class="clean-list">
+                ${m.hobbies.map((h) => `<li>${h}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div>
+              <h3 style="font-size:0.82rem;font-family:var(--font-mono);text-transform:uppercase;color:var(--text-ice);margin-bottom:10px;">
+                Nhiệm vụ đảm nhận trong đồ án CHRONO CUBE &amp; Hoạt động nhóm
+              </h3>
+              <ul class="clean-list">
+                ${m.contributions.map((c) => `<li>${c}</li>`).join('')}
+                <li><strong>Hoạt động thực hành trên lớp:</strong> ${m.classActivityRole}</li>
+              </ul>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid rgba(255,255,255,0.10);">
+              <a href="member.html?id=${prevMember.id}" class="btn btn-secondary btn-sm">← ${prevMember.shortName}</a>
+              <a href="product.html#studio-3d" class="btn btn-primary btn-sm">Xem sản phẩm CHRONO CUBE 3D</a>
+              <a href="member.html?id=${nextMember.id}" class="btn btn-secondary btn-sm">${nextMember.shortName} →</a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('member-switcher').innerHTML = DATA.members
+        .map(
+          (item) => `
+        <a href="member.html?id=${item.id}" class="album-tab ${item.id === m.id ? 'active' : ''}">
+          ${item.name} (${item.mssv})
+        </a>
+      `
+        )
+        .join('');
+    });
+  </script>
+</body>
+</html>

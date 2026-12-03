@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sản phẩm CHRONO CUBE &amp; Studio 3D · Nhóm 02 – Cay 5 môn</title>
+  <meta name="description" content="Khám phá chi tiết ý tưởng, thiết kế phần cứng E-ink + viền LED, cơ chế hoạt động, hướng dẫn sử dụng 6 mặt và trình diễn 3D tương tác sản phẩm CHRONO CUBE." />
+  <link rel="icon" type="image/png" href="assets/images/logo-icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-page="product">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Trang chủ</a>
+          <span>/</span>
+          <span style="color:var(--text-ice);">Sản phẩm CHRONO CUBE</span>
+        </nav>
+        <h1 class="section-title" style="margin-bottom:12px;">
+          CHRONO CUBE <span class="ice">5-in-1 Studio 3D</span>
+        </h1>
+        <p class="section-desc" style="max-width:740px;">
+          Đồng hồ lập phương 6 mặt tích hợp màn hình E-ink, viền LED chỉ báo và cảm biến lật tự động — mang lại trải nghiệm tập trung “Không màn hình” hoàn toàn mới cho học sinh, sinh viên và người đi làm.
+        </p>
+      </div>
+    </section>
+
+    <!-- Full Interactive 3D Showcase -->
+    <section class="section section-compact" id="studio-3d">
+      <div class="container">
+        <div class="showcase-shell" data-chrono-showcase id="product-showcase-root">
+          <div class="glass-card viewport-card">
+            <div class="viewport-topbar">
+              <div class="viewport-status">
+                <span class="status-led"></span>
+                <span data-status-label>MẶT 01 · POMODORO</span>
+              </div>
+              <div class="viewport-tools">
+                <button class="tool-btn" data-cam-reset>⌖ Reset góc nhìn</button>
+                <button class="tool-btn" data-cam-zoom-in>＋</button>
+                <button class="tool-btn" data-cam-zoom-out>－</button>
+                <button class="tool-btn" data-cam-autorotate>⟳ Tự xoay: TẮT</button>
+              </div>
+            </div>
+
+            <div class="cube-canvas-wrap" data-cube-canvas>
+              <div class="canvas-loading" data-cube-loading>
+                <div class="spinner"></div>
+                <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-ice);">Đang tải chrono-cube.glb...</span>
+              </div>
+              <div class="canvas-hint">🖱️ Kéo để xoay 360° · Nhấp nút nguồn mặt trước hoặc bất kỳ mặt E-ink nào</div>
+              <button class="canvas-hotspot-pill" data-physical-btn type="button">
+                <span>◉</span>
+                <span>Bấm nút vật lý</span>
+              </button>
+            </div>
+
+            <div class="face-selector-bar" data-face-bar></div>
+          </div>
+
+          <aside class="glass-card inspector-card" data-inspector aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ý tưởng, Thiết kế & Cơ chế hoạt động (từ Sitemap) -->
+    <section class="section section-compact reveal" id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="dot"></span>Ý tưởng · Thiết kế · Cơ chế</span>
+          <h2 class="section-title">Cấu trúc phần cứng &amp; <span class="ice">Nguyên lý vận hành</span></h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="glass-card pillar-card">
+            <div class="pillar-icon">01</div>
+            <h3>Ý tưởng sản phẩm (Khối lập phương 6 mặt)</h3>
+            <p>Thay vì một ứng dụng đồng hồ chìm giữa hàng chục thông báo trên điện thoại, CHRONO CUBE biến mỗi phương pháp quản lý thời gian thành một mặt vật lý cụ thể với kích thước gọn nhẹ ~10×10×10 cm đặt ngay trên bàn học.</p>
+          </article>
+
+          <article class="glass-card pillar-card">
+            <div class="pillar-icon">02</div>
+            <h3>Thiết kế &amp; Công nghệ (E-Ink + LED + IMU)</h3>
+            <p>Thân trên phủ trắng gốm chống bám vân tay chứa các mặt <strong>E-ink</strong> không chói mắt; viền <strong>LED</strong> đổi màu báo trạng thái tập trung/nghỉ; phần đế xám nhám tích hợp nút bấm vật lý, cổng <strong>USB-C</strong> và 4 đệm cao su chống trượt cùng cảm biến lật <strong>IMU 6 trục</strong>.</p>
+          </article>
+
+          <article class="glass-card pillar-card">
+            <div class="pillar-icon">03</div>
+            <h3>Cơ chế hoạt động (Bật/Tắt · Xoay &amp; Chọn)</h3>
+            <p><strong>Bước 1:</strong> Nhấn giữ nút nguồn mặt trước để khởi động.<br /><strong>Bước 2:</strong> Lật mặt chứa phương pháp mong muốn hướng lên trên.<br /><strong>Bước 3:</strong> Nhấn nút vật lý để chạy/tạm dừng hoặc đổi chu kỳ làm việc – nghỉ ngơi.</p>
+          </article>
+        </div>
+
+        <div class="product-gallery-pair">
+          <article class="glass-card product-render-card">
+            <img src="assets/images/product-marathon.png" alt="Ảnh render chính thức mặt Marathon của CHRONO CUBE" loading="lazy" />
+            <div>
+              <span class="eyebrow" style="margin-bottom:10px;">RENDER CHÍNH THỨC · MẶT MARATHON</span>
+              <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:8px;">Màn hình E-ink tương phản cao</h3>
+              <p style="color:var(--text-secondary);font-size:0.9rem;">
+                Hiển thị biểu tượng đỉnh núi tối giản, chữ số lớn sắc nét dễ đọc ở khoảng cách 1m mà không phát ra ánh sáng xanh. Viền LED trên đỉnh sáng dịu báo hiệu phiên đang hoạt động.
+              </p>
+            </div>
+          </article>
+
+          <article class="glass-card product-render-card">
+            <img src="assets/images/product-timeboxing.png" alt="Ảnh render chính thức mặt Timeboxing của CHRONO CUBE" loading="lazy" />
+            <div>
+              <span class="eyebrow" style="margin-bottom:10px;">RENDER CHÍNH THỨC · MẶT TIMEBOXING</span>
+              <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:8px;">Thanh tiến độ khung giờ trực quan</h3>
+              <p style="color:var(--text-secondary);font-size:0.9rem;">
+                Trực quan hóa tỷ lệ thời gian đã dùng (ví dụ <code>15:00 / 30:00</code>) ngay trên thanh tiến độ E-ink, giúp người dùng cảm nhận dòng chảy thời gian và chống trì hoãn hiệu quả.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hướng dẫn sử dụng 5 chế độ + Mặt 6 -->
+    <section class="section reveal" id="modes-guide">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="dot"></span>Hướng dẫn sử dụng 6 mặt chức năng</span>
+          <h2 class="section-title">5 Phương pháp cốt lõi &amp; <span class="ice">Mặt E-Ink / Ultradian</span></h2>
+          <p class="section-desc">Nhấp nút “Lật mặt này trên 3D” để quay ngay mô hình phía trên sang đúng mặt tương ứng và trải nghiệm đồng hồ chạy trực tiếp.</p>
+        </div>
+
+        <div class="modes-guide-grid" id="modes-guide-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tính khả thi & Giải pháp + Poster PDF -->
+    <section class="section section-compact reveal" id="feasibility">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="dot"></span>Tính khả thi &amp; Giải pháp</span>
+          <h2 class="section-title">Giá trị thực tế &amp; <span class="warm">Tài liệu đồ án</span></h2>
+        </div>
+
+        <div class="pillars-grid" style="margin-bottom:28px;">
+          <article class="glass-card pillar-card">
+            <div class="pillar-icon">★</div>
+            <h3>Khả năng cá nhân hóa cao</h3>
+            <p>Phục vụ nhiều phong cách học tập: sinh viên luyện đề chọn Marathon, lập trình viên chọn 52/17, người sáng tạo chọn Flowtime, người hay trì hoãn khởi động bằng Pomodoro hoặc Timeboxing.</p>
+          </article>
+          <article class="glass-card pillar-card">
+            <div class="pillar-icon">◎</div>
+            <h3>Trải nghiệm “Không màn hình”</h3>
+            <p>Ngắt đứt vòng lặp "mở điện thoại đặt giờ → lướt mạng xã hội 30 phút". E-ink chỉ tiêu thụ năng lượng khi đổi khung hình nên một lần sạc USB-C có thể dùng nhiều tuần liên tục.</p>
+          </article>
+          <article class="glass-card pillar-card">
+            <div class="pillar-icon">⚡</div>
+            <h3>Tâm lý học hành vi ứng dụng</h3>
+            <p>Ứng dụng cơ chế <em>Habit Trigger</em> (tác nhân vật lý), <em>Định luật Parkinson</em> (Timeboxing) và <em>Ultradian Rhythm</em> (90/20) giúp nâng cao năng suất mà vẫn bảo vệ sức khỏe tinh thần.</p>
+          </article>
+        </div>
+
+        <div class="glass-card" style="padding:28px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+          <div style="max-width:640px;">
+            <span class="eyebrow" style="margin-bottom:10px;">POSTER CHÍNH THỨC · NHÓM 02</span>
+            <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">Xem &amp; Tải xuống Poster CHRONO CUBE 5-in-1 (PDF)</h3>
+            <p style="color:var(--text-secondary);font-size:0.92rem;">
+              Bản thiết kế Poster độ phân giải cao do Nhóm 02 – Cay 5 môn thực hiện (GVHD: Cô Lê Thu Thảo &amp; Thầy Đặng Hoài Thương · Năm học 2025–2026).
+            </p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="assets/docs/poster-chrono-cube.pdf" target="_blank" rel="noopener" class="btn btn-primary">Mở Poster PDF ↗</a>
+            <a href="assets/docs/poster-chrono-cube.pdf" download="Poster-CHRONO-CUBE-Nhom02.pdf" class="btn btn-secondary">Tải về máy ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/cube3d.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('modes-guide-grid');
+      if (!grid || !window.CHRONO_DATA) return;
+
+      grid.innerHTML = window.CHRONO_DATA.modes
+        .map(
+          (m) => `
+        <article class="glass-card interactive mode-guide-card" style="--mode-color:${m.color};">
+          <div class="mode-guide-top">
+            <span class="mode-face-tag">MẶT 0${m.faceIndex} · ${m.facePosition}</span>
+            <span class="mode-cycle-pill">${m.shortLabel}</span>
+          </div>
+          <h3 style="font-size:1.25rem;font-weight:800;">${m.name}</h3>
+          <p style="font-size:0.9rem;color:var(--text-ice);font-weight:600;">${m.tagline}</p>
+          <p style="font-size:0.88rem;color:var(--text-secondary);flex:1;">${m.principle}</p>
+          <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.10);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <span style="font-size:0.78rem;color:var(--text-muted);">${m.cycleSpec}</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" data-jump-mode="${m.id}" style="margin-top:6px;width:100%;">
+            Lật mặt ${m.name} trên 3D ↑
+          </button>
+        </article>
+      `
+        )
+        .join('');
+
+      grid.querySelectorAll('[data-jump-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const showcase = document.getElementById('product-showcase-root');
+          if (showcase && showcase.chronoController) {
+            showcase.chronoController.selectMode(btn.dataset.jumpMode);
+          }
+          document.getElementById('studio-3d').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

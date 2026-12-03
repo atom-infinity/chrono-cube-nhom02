@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONO CUBE · Nhóm 02 – Cay 5 môn | ĐH KHTN – ĐHQG-HCM</title>
+  <meta name="description" content="Website chính thức của Nhóm 02 – Cay 5 môn (Lớp 26C10, ĐH Khoa học Tự nhiên – ĐHQG-HCM). Giới thiệu thành viên, quy tắc vận hành, hoạt động lớp và mô hình 3D tương tác CHRONO CUBE 5-in-1." />
+  <link rel="icon" type="image/png" href="assets/images/logo-icon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-page="home">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- ==================== 1. HERO & BRANDING ==================== -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <span class="dot" style="width:7px;height:7px;border-radius:50%;background:#3b82f6;box-shadow:0 0 10px #3b82f6;"></span>
+            KỸ NĂNG MỀM · NHÓM 02 · CAY 5 MÔN · 26C10
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-white">Chrono</span>
+            <span class="line-ice">Cube <span class="hero-badge-5in1">5in1</span></span>
+          </h1>
+
+          <p class="hero-slogan">
+            “Lật mở sự tập trung,<br />
+            <span class="warm">làm chủ nhịp điệu của riêng bạn</span>”
+          </p>
+
+          <p class="hero-lead">
+            Đồng hồ lập phương 6 mặt tích hợp màn hình E-ink &amp; viền LED không gây xao nhãng — chỉ cần <strong>lật mặt là chạy</strong> ngay một trong 5 phương pháp quản lý thời gian khoa học nhất: <em>Pomodoro, 52/17, Marathon, Timeboxing</em> và <em>Flowtime</em>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#showcase-3d" class="btn btn-primary">
+              <span>Trải nghiệm mô hình 3D</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="product.html" class="btn btn-secondary">
+              <span>Chi tiết sản phẩm</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="assets/docs/poster-chrono-cube.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+              <span>Poster PDF</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="cay5mon-box">
+            <div class="cay5mon-badge">N02</div>
+            <div>
+              <h4>Ý nghĩa tên gọi “Cay 5 môn”</h4>
+              <p>
+                Lấy cảm hứng từ trải nghiệm thực tế của sinh viên CNTT khi cùng lúc chinh phục 5 môn học nặng ký — từ đó ra đời <strong>CHRONO CUBE</strong> với 5 phương pháp tập trung khoa học, biến áp lực deadline thành nhịp học tập chủ động, kỷ luật và không kiệt sức.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-stage">
+            <div class="hero-stage-top">
+              <span>01 · ĐA PHƯƠNG PHÁP · 6 MẶT CHỨC NĂNG</span>
+              <span>E-INK + LED</span>
+            </div>
+
+            <div class="hero-floating-stat right">
+              <strong>Lật mặt là chạy</strong>
+              <span>Công cụ “Không màn hình”</span>
+            </div>
+
+            <div class="hero-product-img-wrap">
+              <img
+                id="hero-product-preview"
+                src="assets/images/product-marathon.png"
+                alt="Mô hình CHRONO CUBE hiển thị màn hình E-ink"
+                class="hero-product-img"
+              />
+            </div>
+
+            <div class="hero-floating-stat left">
+              <strong>6 mặt · 5 chế độ</strong>
+              <span>Cảm biến lật IMU 6 trục</span>
+            </div>
+
+            <div class="hero-mode-strip" id="hero-mode-strip" aria-label="Xem nhanh các phương pháp">
+              <button class="mode-pill active" data-preview="marathon" style="--pill-color:#3867d6;">
+                <span class="swatch" style="background:#3867d6;"></span>Marathon 90–120p
+              </button>
+              <button class="mode-pill" data-preview="timeboxing" style="--pill-color:#f97316;">
+                <span class="swatch" style="background:#f97316;"></span>Timeboxing
+              </button>
+              <a href="#showcase-3d" class="mode-pill" style="--pill-color:#3b82f6;">
+                <span class="swatch" style="background:#3b82f6;"></span>Pomodoro 25/5
+              </a>
+              <a href="#showcase-3d" class="mode-pill" style="--pill-color:#2dd4bf;">
+                <span class="swatch" style="background:#2dd4bf;"></span>52/17
+              </a>
+              <a href="#showcase-3d" class="mode-pill" style="--pill-color:#a78bfa;">
+                <span class="swatch" style="background:#a78bfa;"></span>Flowtime
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. GIỚI THIỆU DỰ ÁN & 3 VẤN ĐỀ CỐT LÕI ==================== -->
+    <section class="section section-compact reveal" id="project-overview">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span>Tổng quan dự án CHRONO CUBE</span>
+            <h2 class="section-title">Giải quyết 3 rào cản tập trung <span class="ice">của thế hệ số</span></h2>
+            <p class="section-desc">
+              Hướng đến <strong>học sinh, sinh viên và người đi làm</strong> — những người thường xuyên phải đối mặt với điện thoại, thông báo dày đặc và lịch học/làm kéo dài dẫn đến kiệt sức.
+            </p>
+          </div>
+          <a href="product.html#feasibility" class="btn btn-secondary">Xem phân tích tâm lý học →</a>
+        </div>
+
+        <div class="pain-grid">
+          <article class="glass-card pain-card" style="--card-accent:#3b82f6;">
+            <div class="pain-num">VẤN ĐỀ 01</div>
+            <h3>Trì hoãn (Procrastination)</h3>
+            <p>Khó bắt đầu nhiệm vụ lớn, thường mở điện thoại "xem giờ một chút" rồi cuốn vào mạng xã hội hàng chục phút.</p>
+            <div class="pain-solution">✦ Giải pháp: Lật mặt Pomodoro 25/5 hoặc Timeboxing tạo điểm khởi đầu vật lý tức thì trong 1 giây.</div>
+          </article>
+
+          <article class="glass-card pain-card" style="--card-accent:#2dd4bf;">
+            <div class="pain-num">VẤN ĐỀ 02</div>
+            <h3>Mất tập trung (Distraction)</h3>
+            <p>Môi trường số đầy thông báo pop-up khiến app đếm giờ trên điện thoại vô tình trở thành nguồn gây xao nhãng lớn nhất.</p>
+            <div class="pain-solution">✦ Giải pháp: Thiết bị độc lập "Không màn hình" (Screen-free), chỉ hiển thị E-ink tối giản, cất điện thoại ra xa.</div>
+          </article>
+
+          <article class="glass-card pain-card" style="--card-accent:#f97316;">
+            <div class="pain-num">VẤN ĐỀ 03</div>
+            <h3>Kiệt sức (Burnout)</h3>
+            <p>Học và chạy deadline liên tục nhiều giờ không có quãng nghỉ khoa học khiến hiệu suất tụt dốc và căng thẳng kéo dài.</p>
+            <div class="pain-solution">✦ Giải pháp: Chu kỳ nghỉ chuẩn khoa học (52/17, Ultradian 90/20, Flowtime) cùng tín hiệu LED nhắc nghỉ dịu mắt.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE 3D SHOWCASE ==================== -->
+    <section class="section reveal" id="showcase-3d">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span>Interactive 3D Showcase · Three.js + GLB</span>
+            <h2 class="section-title">Trình diễn mô hình 3D <span class="ice">CHRONO CUBE</span></h2>
+            <p class="section-desc">
+              Kéo chuột xoay tự do 360°, chọn nhanh 1 trong 6 mặt để lật góc nhìn, hoặc bấm trực tiếp vào <strong>nút bấm vật lý trên khối lập phương</strong> để xem màn hình E-ink 3D cập nhật đồng hồ và viền LED theo thời gian thực.
+            </p>
+          </div>
+          <a href="product.html#studio-3d" class="btn btn-secondary">Mở trang Sản phẩm 3D đầy đủ ↗</a>
+        </div>
+
+        <div class="showcase-shell" data-chrono-showcase>
+          <!-- Left 3D Interactive Viewport -->
+          <div class="glass-card viewport-card">
+            <div class="viewport-topbar">
+              <div class="viewport-status">
+                <span class="status-led"></span>
+                <span data-status-label>MẶT 01 · POMODORO (MẶT TRÊN)</span>
+              </div>
+              <div class="viewport-tools">
+                <button class="tool-btn" data-cam-reset title="Đặt lại góc nhìn ban đầu">⌖ Reset góc nhìn</button>
+                <button class="tool-btn" data-cam-zoom-in title="Phóng to">＋</button>
+                <button class="tool-btn" data-cam-zoom-out title="Thu nhỏ">－</button>
+                <button class="tool-btn" data-cam-autorotate title="Bật/tắt tự động xoay">⟳ Tự xoay: TẮT</button>
+              </div>
+            </div>
+
+            <div class="cube-canvas-wrap" data-cube-canvas>
+              <div class="canvas-loading" data-cube-loading>
+                <div class="spinner"></div>
+                <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-ice);">Đang tải mô hình 3D chrono-cube.glb...</span>
+              </div>
+              <div class="canvas-hint">🖱️ Kéo để xoay 360° · Cuộn để Zoom · Nhấp trực tiếp lên mặt màn hình hoặc nút nguồn</div>
+              <button class="canvas-hotspot-pill" data-physical-btn type="button">
+                <span>◉</span>
+                <span>Bấm nút vật lý</span>
+              </button>
+            </div>
+
+            <div class="face-selector-bar" data-face-bar aria-label="Chọn nhanh 6 mặt của CHRONO CUBE"></div>
+          </div>
+
+          <!-- Right Synchronized E-Ink Inspector & Principle Card -->
+          <aside class="glass-card inspector-card" data-inspector aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TÍNH KHẢ THI & GIẢI PHÁP ==================== -->
+    <section class="section section-compact reveal" id="feasibility">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><span class="dot"></span>Tính khả thi &amp; Giải pháp</span>
+          <h2 class="section-title">Vì sao <span class="ice">CHRONO CUBE</span> khác biệt?</h2>
+          <p class="section-desc">
+            Kết hợp giữa phần cứng tối giản dễ chế tạo (vi điều khiển ESP32, màn hình E-ink tiết kiệm pin, cảm biến IMU 6 trục) và nền tảng tâm lý học hành vi vững chắc.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="glass-card interactive pillar-card">
+            <div class="pillar-icon">◈</div>
+            <h3>Khả năng cá nhân hóa cao</h3>
+            <p>Không ép mọi người vào một khuôn mẫu duy nhất. Tùy tính chất công việc — ôn bài nhanh, code sâu hay sáng tạo tự do — chỉ cần lật đúng mặt phù hợp với năng lượng hiện tại.</p>
+          </article>
+
+          <article class="glass-card interactive pillar-card">
+            <div class="pillar-icon">◐</div>
+            <h3>Trải nghiệm “Không màn hình”</h3>
+            <p>Loại bỏ hoàn toàn cám dỗ từ smartphone. Màn hình E-ink không phát ánh sáng xanh, không gây mỏi mắt và giữ nguyên hiển thị sắc nét như trang giấy dưới mọi ánh sáng bàn học.</p>
+          </article>
+
+          <article class="glass-card interactive pillar-card">
+            <div class="pillar-icon">✦</div>
+            <h3>Góc độ tâm lý học &amp; Giá trị thực tế</h3>
+            <p>Hành động <strong>lật vật lý</strong> đóng vai trò như một “nghi thức khởi động” (behavioral cue), gửi tín hiệu rõ ràng cho não bộ bước vào trạng thái tập trung sâu mà không tốn ý chí.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. THÔNG TIN CHUNG CỦA NHÓM (ABOUT US) ==================== -->
+    <section class="section reveal" id="about">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span>Giới thiệu nhóm · About Us</span>
+            <h2 class="section-title">Nhóm 02 – <span class="warm">Cay 5 môn</span></h2>
+            <p class="section-desc">
+              Tập thể 5 sinh viên lớp 26C10 — Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM — cùng đồng hành trong học phần Kỹ năng mềm &amp; Nhập môn Công nghệ Thông tin.
+            </p>
+          </div>
+          <a href="about.html" class="btn btn-secondary">Xem đầy đủ trang Giới thiệu →</a>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card" style="padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+            <div>
+              <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:10px;">Định hướng &amp; Mục tiêu học tập</h3>
+              <p style="color:var(--text-secondary);font-size:0.94rem;margin-bottom:14px;">
+                Xây dựng môi trường làm việc nhóm kỷ luật nhưng cởi mở, nơi mỗi thành viên phát huy thế mạnh từ thiết kế 3D, nghiên cứu học thuật đến lập trình web tương tác để đưa ý tưởng <strong>CHRONO CUBE</strong> từ bản vẽ thành trải nghiệm trực quan.
+              </p>
+
+              <div class="admin-table">
+                <div class="admin-item">
+                  <span>Tên nhóm</span>
+                  <strong>Nhóm 02 – Cay 5 môn</strong>
+                </div>
+                <div class="admin-item">
+                  <span>Lớp · Năm học</span>
+                  <strong>26C10 · 2025 – 2026</strong>
+                </div>
+                <div class="admin-item">
+                  <span>Môn học</span>
+                  <strong>Kỹ năng mềm &amp; Nhập môn CNTT</strong>
+                </div>
+                <div class="admin-item">
+                  <span>Trường</span>
+                  <strong>ĐH Khoa học Tự nhiên – ĐHQG-HCM</strong>
+                </div>
+                <div class="admin-item" style="grid-column:1 / -1;">
+                  <span>Giảng viên hướng dẫn</span>
+                  <strong>Cô Lê Thu Thảo &amp; Thầy Đặng Hoài Thương</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="glass-card group-photo-card">
+            <div class="group-photo-frame">
+              <img src="assets/images/team-group-photo.svg" alt="Ảnh tập thể Nhóm 02 – Cay 5 môn lớp 26C10" loading="lazy" />
+            </div>
+            <figcaption class="group-photo-caption">
+              <p>Ảnh tập thể Nhóm 02 – Cay 5 môn tại giảng đường ĐH Khoa học Tự nhiên (Học kỳ 2025–2026).</p>
+              <span class="tag">5 THÀNH VIÊN · 26C10</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. THÀNH VIÊN NHÓM (MEMBERS) ==================== -->
+    <section class="section section-compact reveal" id="members">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span>Thành viên · 05 Members</span>
+            <h2 class="section-title">Đội ngũ đứng sau <span class="ice">CHRONO CUBE</span></h2>
+            <p class="section-desc">
+              Nhấp vào từng thẻ thành viên để xem nhanh hồ sơ chi tiết (kỹ năng, sở thích, câu châm ngôn và nhiệm vụ trong đồ án) hoặc mở trang hồ sơ riêng biệt.
+            </p>
+          </div>
+          <a href="members.html" class="btn btn-secondary">Trang danh sách thành viên →</a>
+        </div>
+
+        <div class="members-grid" id="home-members-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. THƯ VIỆN HOẠT ĐỘNG TRÊN LỚP ==================== -->
+    <section class="section reveal" id="activities">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span>Activities Gallery · Nhật ký tại lớp</span>
+            <h2 class="section-title">Hành trình hoạt động <span class="ice">nhóm tại lớp</span></h2>
+            <p class="section-desc">
+              Lưu giữ quá trình hợp tác qua các thử thách thực hành Kỹ năng mềm (Xây cầu giấy, Thả trứng) và các buổi họp phát triển đồ án CHRONO CUBE. Nhấp vào ảnh để phóng to.
+            </p>
+          </div>
+          <a href="activities.html" class="btn btn-secondary">Mở thư viện hoạt động →</a>
+        </div>
+
+        <div id="home-activities-mount"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. TÀI LIỆU VẬN HÀNH & HỢP ĐỒNG NHÓM ==================== -->
+    <section class="section section-compact reveal" id="governance">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="eyebrow"><span class="dot"></span>Team Charter &amp; Governance</span>
+            <h2 class="section-title">Hợp đồng nhóm, Quy tắc &amp; <span class="ice">Kế hoạch giao tiếp</span></h2>
+            <p class="section-desc">
+              Minh bạch hóa cam kết, quyền lợi, kỷ luật deadline và các kênh giao tiếp chính thức giúp Nhóm 02 vận hành mượt mà xuyên suốt học kỳ.
+            </p>
+          </div>
+          <a href="about.html#governance" class="btn btn-secondary">Xem bản đầy đủ &amp; In PDF →</a>
+        </div>
+
+        <div id="home-governance-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/cube3d.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.CHRONO_UI.renderMemberCards('home-members-grid');
+      window.CHRONO_UI.renderActivitiesGallery('home-activities-mount', true);
+      window.CHRONO_UI.renderGovernance('home-governance-mount');
+
+      // Hero product preview toggle between official MARATHON.png & TIMEBOXING.png
+      const previewImg = document.getElementById('hero-product-preview');
+      const pills = document.querySelectorAll('#hero-mode-strip button[data-preview]');
+      const imgMap = {
+        marathon: 'assets/images/product-marathon.png',
+        timeboxing: 'assets/images/product-timeboxing.png'
+      };
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pills.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (previewImg && imgMap[btn.dataset.preview]) {
+            previewImg.style.opacity = '0.25';
+            setTimeout(() => {
+              previewImg.src = imgMap[btn.dataset.preview];
+              previewImg.style.opacity = '1';
+            }, 140);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

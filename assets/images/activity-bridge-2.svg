@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1b32"/><stop offset="100%" stop-color="#182946"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="440" fill="url(#abg)"/>
+  <circle cx="520" cy="90" r="150" fill="#2dd4bf" opacity="0.14"/>
+  <rect x="24" y="22" width="310" height="30" rx="15" fill="rgba(255,255,255,0.08)" stroke="#2dd4bf" stroke-opacity="0.6"/>
+  <text x="40" y="42" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="700">XÂY CẦU GIẤY · GIAI ĐOẠN 02</text>
+  <g stroke="#2dd4bf" stroke-width="3" fill="none">
+          <rect x="80" y="230" width="70" height="75" rx="6" fill="rgba(255,255,255,0.08)"/>
+          <rect x="490" y="230" width="70" height="75" rx="6" fill="rgba(255,255,255,0.08)"/>
+          <path d="M120,230 L520,230 M150,230 L235,145 L320,230 L405,145 L490,230 M235,145 L405,145" stroke-width="4"/>
+          <rect x="278" y="165" width="84" height="58" rx="8" fill="rgba(246,160,92,0.35)" stroke="#f6a05c"/>
+          <text x="320" y="200" text-anchor="middle" fill="#fff" font-family="monospace" font-size="16" font-weight="700">LOAD</text>
+        </g>
+  <rect x="24" y="348" width="592" height="68" rx="14" fill="rgba(9,14,26,0.78)" stroke="rgba(255,255,255,0.14)"/>
+  <text x="44" y="378" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="700">Lắp ráp giàn cầu &amp; Thử tải thực tế</text>
+  <text x="44" y="401" fill="#8b9cb8" font-family="monospace" font-size="12">Nhóm 02 · Cay 5 môn · Thay bằng ảnh chụp lớp tại assets/images/</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f1b32"/><stop offset="100%" stop-color="#182946"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="440" fill="url(#abg)"/>
+  <circle cx="520" cy="90" r="150" fill="#a78bfa" opacity="0.14"/>
+  <rect x="24" y="22" width="310" height="30" rx="15" fill="rgba(255,255,255,0.08)" stroke="#a78bfa" stroke-opacity="0.6"/>
+  <text x="40" y="42" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="700">THỬ THÁCH THẢ TRỨNG · THỬ NGHIỆM</text>
+  <g stroke="#a78bfa" stroke-width="3" fill="none">
+          <line x1="320" y1="60" x2="320" y2="230" stroke-dasharray="8 8" stroke="#b7ccf2" opacity="0.7"/>
+          <polygon points="320,110 365,155 320,200 275,155" fill="rgba(167,139,250,0.22)"/>
+          <ellipse cx="320" cy="155" rx="14" ry="19" fill="#ffffff"/>
+          <ellipse cx="320" cy="260" rx="110" ry="16" fill="rgba(45,212,191,0.18)" stroke="#2dd4bf"/>
+          <text x="460" y="158" fill="#2dd4bf" font-family="monospace" font-size="15" font-weight="700">SAFE ✓</text>
+        </g>
+  <rect x="24" y="348" width="592" height="68" rx="14" fill="rgba(9,14,26,0.78)" stroke="rgba(255,255,255,0.14)"/>
+  <text x="44" y="378" fill="#ffffff" font-family="sans-serif" font-size="18" font-weight="700">Khoảnh khắc thả rơi &amp; Đánh giá kết quả</text>
+  <text x="44" y="401" fill="#8b9cb8" font-family="monospace" font-size="12">Nhóm 02 · Cay 5 môn · Thay bằng ảnh chụp lớp tại assets/images/</text>
+</svg>
