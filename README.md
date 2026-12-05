@@ -1,6 +1,6 @@
 # CHRONO CUBE — Website Nhóm 02 (Cay 5 môn)
 
-Website chính thức của **Nhóm 02 – Cay 5 môn** (Lớp `26C10`, Trường Đại học Khoa học Tự nhiên – ĐHQG-HCM, Năm học 2025–2026) giới thiệu thông tin nhóm, hồ sơ 5 thành viên, thư viện hoạt động trên lớp, tài liệu vận hành và trình diễn tương tác mô hình 3D **CHRONO CUBE 5-in-1**.
+Website chính thức của **Nhóm 02 – Cay 5 môn** (Lớp `26C10`, Trường Đại học Khoa học Tự nhiên – ĐHQG-HCM, Năm học 2026–2027) giới thiệu thông tin nhóm, hồ sơ 5 thành viên, thư viện hoạt động trên lớp, tài liệu vận hành và trình diễn tương tác mô hình 3D **CHRONO CUBE 5-in-1**.
 
 > **“Lật mở sự tập trung, làm chủ nhịp điệu của riêng bạn”**
 
