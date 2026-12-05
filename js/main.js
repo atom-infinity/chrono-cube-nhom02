@@ -354,6 +354,55 @@
     document.body.style.overflow = 'hidden';
   }
 
+  /* ---------- 4b. Inline PDF Viewer Modal (for 7 Signed Meeting Minutes) ---------- */
+  function ensurePdfModal() {
+    if (document.getElementById('pdf-viewer-modal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'pdf-viewer-modal';
+    modal.className = 'modal-backdrop';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = `
+      <div class="modal-panel" style="max-width:960px;padding:22px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+          <div>
+            <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-ice);">TÀI LIỆU CHÍNH THỨC · NHÓM 02 – CAY 5 MÔN</span>
+            <h3 id="pdf-modal-title" style="font-size:1.15rem;font-weight:800;color:#ffffff;">Biên bản họp nhóm</h3>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <a id="pdf-modal-download" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở tab mới / Tải PDF ↗</a>
+            <button class="modal-close" id="pdf-modal-close" aria-label="Đóng PDF" style="position:static;float:none;margin:0;">✕</button>
+          </div>
+        </div>
+        <iframe id="pdf-modal-frame" class="pdf-modal-frame" src="" title="Xem trực tiếp PDF Biên bản họp nhóm"></iframe>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const close = () => {
+      modal.classList.remove('open');
+      modal.querySelector('#pdf-modal-frame').src = '';
+      document.body.style.overflow = '';
+    };
+    modal.querySelector('#pdf-modal-close').addEventListener('click', close);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) close();
+    });
+  }
+
+  function openPdfModal(pdfUrl, title) {
+    ensurePdfModal();
+    const modal = document.getElementById('pdf-viewer-modal');
+    modal.querySelector('#pdf-modal-title').textContent = title;
+    modal.querySelector('#pdf-modal-download').href = pdfUrl;
+    modal.querySelector('#pdf-modal-frame').src = pdfUrl;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
   function renderActivitiesGallery(mountId, showAllOption = true) {
     const mount = document.getElementById(mountId);
     if (!mount) return;
@@ -380,48 +429,83 @@
         </div>
 
         ${visible
-          .map(
-            (act) => `
-          <article class="glass-card activity-story-card">
-            <div class="activity-story-top">
-              <div>
-                <span class="eyebrow" style="margin-bottom:12px;">${act.badge}</span>
-                <h3 style="font-size:1.45rem;font-weight:800;margin-bottom:8px;">${act.title}</h3>
-                <p style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">${act.date}</p>
-                <p style="color:var(--text-secondary);font-size:0.95rem;">${act.summary}</p>
-              </div>
+          .map((act) => {
+            const photos = act.photos || [];
+            const videos = act.videos || [];
+            const mediaBlocks = [];
 
-              <div class="photo-grid">
-                ${act.photos
+            if (videos.length) {
+              mediaBlocks.push(
+                videos
                   .map(
-                    (ph) => `
-                  <figure class="photo-tile" data-src="${ph.src}" data-caption="${ph.caption.replace(/"/g, '&quot;')}">
-                    <img src="${ph.src}" alt="${ph.caption}" loading="lazy" />
-                    <figcaption>${ph.caption}</figcaption>
-                  </figure>
+                    (vid) => `
+                  <div class="video-showcase-card">
+                    <video controls playsinline preload="metadata" aria-label="${vid.title}">
+                      <source src="${vid.src}" type="video/mp4" />
+                      <source src="${vid.src}" type="video/quicktime" />
+                      Trình duyệt của bạn không hỗ trợ phát trực tiếp định dạng .mov. Hãy tải video xuống để xem.
+                    </video>
+                    <div class="video-showcase-footer">
+                      <p>🎬 ${vid.caption}</p>
+                      <a href="${vid.src}" download class="btn btn-secondary btn-sm">Tải video (.mov) ↓</a>
+                    </div>
+                  </div>
                 `
                   )
-                  .join('')}
-              </div>
-            </div>
+                  .join('')
+              );
+            }
 
-            <div class="activity-meta-grid">
-              <div class="activity-meta-box">
-                <h5>Mục tiêu</h5>
-                <p>${act.objective}</p>
-              </div>
-              <div class="activity-meta-box">
-                <h5>Quá trình thực hiện</h5>
-                <p>${act.process}</p>
-              </div>
-              <div class="activity-meta-box">
-                <h5>Bài học rút ra</h5>
-                <p>${act.lessons}</p>
-              </div>
-            </div>
-          </article>
-        `
-          )
+            if (photos.length) {
+              const gridCls = photos.length === 3 ? 'photo-grid photo-grid-3' : 'photo-grid';
+              mediaBlocks.push(`
+                <div class="${gridCls}">
+                  ${photos
+                    .map(
+                      (ph) => `
+                    <figure class="photo-tile" data-src="${ph.src}" data-caption="${ph.caption.replace(/"/g, '&quot;')}">
+                      <img src="${ph.src}" alt="${ph.caption}" loading="lazy" />
+                      <figcaption>${ph.caption}</figcaption>
+                    </figure>
+                  `
+                    )
+                    .join('')}
+                </div>
+              `);
+            }
+
+            return `
+              <article class="glass-card activity-story-card">
+                <div class="activity-story-top">
+                  <div>
+                    <span class="eyebrow" style="margin-bottom:12px;">${act.badge}</span>
+                    <h3 style="font-size:1.45rem;font-weight:800;margin-bottom:8px;">${act.title}</h3>
+                    <p style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">${act.date}</p>
+                    <p style="color:var(--text-secondary);font-size:0.95rem;">${act.summary}</p>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:14px;">
+                    ${mediaBlocks.join('')}
+                  </div>
+                </div>
+
+                <div class="activity-meta-grid">
+                  <div class="activity-meta-box">
+                    <h5>Mục tiêu</h5>
+                    <p>${act.objective}</p>
+                  </div>
+                  <div class="activity-meta-box">
+                    <h5>Quá trình thực hiện</h5>
+                    <p>${act.process}</p>
+                  </div>
+                  <div class="activity-meta-box">
+                    <h5>Bài học rút ra</h5>
+                    <p>${act.lessons}</p>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
           .join('')}
       `;
 
@@ -442,17 +526,37 @@
     draw();
   }
 
-  /* ---------- 5. Governance / Team Charter Tabs ---------- */
+  /* ---------- 5. Governance / Team Charter & 7 Real Meeting Minutes Tabs ---------- */
   function renderGovernance(mountId) {
     const mount = document.getElementById(mountId);
     if (!mount) return;
-    let activeTab = 'charter';
+    let activeTab = 'minutes';
 
     function draw() {
       const gov = DATA.governance;
       let panelHtml = '';
       if (activeTab === 'charter') {
         panelHtml = `
+          ${
+            gov.foundingPhoto
+              ? `
+            <div class="glass-card founding-proof-banner">
+              <figure class="founding-proof-img" data-proof-src="${gov.foundingPhoto}" data-proof-cap="${gov.foundingCaption.replace(/"/g, '&quot;')}">
+                <img src="${gov.foundingPhoto}" alt="Buổi họp thông qua Biên bản thành lập nhóm trên Overleaf" loading="lazy" />
+              </figure>
+              <div>
+                <span class="eyebrow" style="margin-bottom:10px;">MINH CHỨNG THỰC TẾ · BIÊN BẢN THÀNH LẬP NHÓM</span>
+                <h4 style="font-size:1.18rem;font-weight:800;margin-bottom:8px;">Họp thông qua Biên bản thành lập nhóm (LaTeX / Overleaf)</h4>
+                <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:14px;">${gov.foundingCaption}</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button class="btn btn-secondary btn-sm" data-proof-src="${gov.foundingPhoto}" data-proof-cap="${gov.foundingCaption.replace(/"/g, '&quot;')}">🔍 Phóng to ảnh biên bản</button>
+                  <button class="btn btn-primary btn-sm" data-switch-minutes>📄 Xem đủ 7 Biên bản họp PDF →</button>
+                </div>
+              </div>
+            </div>
+          `
+              : ''
+          }
           <div class="charter-grid">
             ${gov.charter
               .map(
@@ -462,6 +566,44 @@
                 <ul class="clean-list">
                   ${art.items.map((it) => `<li>${it}</li>`).join('')}
                 </ul>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+      } else if (activeTab === 'minutes') {
+        panelHtml = `
+          <div class="glass-card founding-proof-banner">
+            <figure class="founding-proof-img" data-proof-src="${gov.foundingPhoto}" data-proof-cap="${gov.foundingCaption.replace(/"/g, '&quot;')}">
+              <img src="${gov.foundingPhoto}" alt="Ảnh họp lập biên bản thành lập nhóm Nhóm 02" loading="lazy" />
+            </figure>
+            <div>
+              <span class="eyebrow" style="margin-bottom:10px;">LƯU TRỮ ĐẦY ĐỦ · 07 BIÊN BẢN CÓ CHỮ KÝ</span>
+              <h4 style="font-size:1.2rem;font-weight:800;margin-bottom:8px;">Hồ sơ biên bản thành lập &amp; 07 buổi họp thật</h4>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:10px;">
+                Toàn bộ 7 biên bản họp định kỳ từ <strong>21/10/2026</strong> đến <strong>29/11/2026</strong> đều có đủ 5/5 thành viên tham dự, được ký xác nhận bởi Trưởng nhóm <strong>Hoàng Nguyễn Phú Minh</strong> và Thư ký <strong>Nguyễn Phước Bảo</strong>.
+              </p>
+              <button class="btn btn-secondary btn-sm" data-proof-src="${gov.foundingPhoto}" data-proof-cap="${gov.foundingCaption.replace(/"/g, '&quot;')}">🔍 Xem ảnh buổi họp lập Biên bản</button>
+            </div>
+          </div>
+
+          <div class="minutes-grid">
+            ${gov.meetingMinutes
+              .map(
+                (mm) => `
+              <article class="glass-card interactive minute-card">
+                <div class="minute-top">
+                  <span class="minute-date-badge">LẦN 0${mm.id} · ${mm.date}</span>
+                  <span class="minute-meta">${mm.time} · ${mm.place}</span>
+                </div>
+                <h4>${mm.title}</h4>
+                <p><strong style="color:var(--text-ice);">Mục tiêu:</strong> ${mm.goal}</p>
+                <p><strong style="color:#ffffff;">Kết quả chính:</strong> ${mm.highlights}</p>
+                <div class="minute-actions">
+                  <button class="btn btn-primary btn-sm" data-open-pdf="${mm.pdf}" data-pdf-title="${mm.title} (${mm.date})">📄 Xem PDF trực tiếp</button>
+                  <a href="${mm.pdf}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Mở / Tải PDF ↗</a>
+                </div>
               </article>
             `
               )
@@ -514,6 +656,7 @@
 
       mount.innerHTML = `
         <div class="governance-tabs" role="tablist">
+          <button class="album-tab ${activeTab === 'minutes' ? 'active' : ''}" data-gov="minutes">Biên bản họp thật (7 PDF)</button>
           <button class="album-tab ${activeTab === 'charter' ? 'active' : ''}" data-gov="charter">Hợp đồng thành lập nhóm</button>
           <button class="album-tab ${activeTab === 'rules' ? 'active' : ''}" data-gov="rules">Quy tắc làm việc</button>
           <button class="album-tab ${activeTab === 'comm' ? 'active' : ''}" data-gov="comm">Kế hoạch giao tiếp</button>
@@ -525,6 +668,25 @@
         btn.addEventListener('click', () => {
           activeTab = btn.dataset.gov;
           draw();
+        });
+      });
+
+      mount.querySelectorAll('[data-switch-minutes]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = 'minutes';
+          draw();
+        });
+      });
+
+      mount.querySelectorAll('[data-open-pdf]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openPdfModal(btn.dataset.openPdf, btn.dataset.pdfTitle);
+        });
+      });
+
+      mount.querySelectorAll('[data-proof-src]').forEach((el) => {
+        el.addEventListener('click', () => {
+          openLightbox(el.dataset.proofSrc, el.dataset.proofCap);
         });
       });
     }
@@ -560,7 +722,8 @@
     openMemberModal,
     renderActivitiesGallery,
     renderGovernance,
-    openLightbox
+    openLightbox,
+    openPdfModal
   };
 
   document.addEventListener('DOMContentLoaded', () => {

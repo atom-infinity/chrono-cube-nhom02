@@ -70,47 +70,55 @@
         </div>
 
         <div class="hero-visual">
-          <div class="hero-stage">
+          <div class="hero-stage" id="hero-stage">
             <div class="hero-stage-top">
               <span>01 · ĐA PHƯƠNG PHÁP · 6 MẶT CHỨC NĂNG</span>
               <span>E-INK + LED</span>
             </div>
 
-            <div class="hero-floating-stat right">
-              <strong>Lật mặt là chạy</strong>
-              <span>Công cụ “Không màn hình”</span>
-            </div>
-
             <div class="hero-product-img-wrap">
-              <img
-                id="hero-product-preview"
-                src="assets/images/product-marathon.png"
-                alt="Mô hình CHRONO CUBE hiển thị màn hình E-ink"
-                class="hero-product-img"
-              />
+              <canvas
+                id="hero-cube-canvas"
+                class="hero-cube-canvas"
+                width="463"
+                height="447"
+                role="img"
+                aria-label="Xem trước 5 mặt E-ink của CHRONO CUBE"
+              ></canvas>
             </div>
 
-            <div class="hero-floating-stat left">
-              <strong>6 mặt · 5 chế độ</strong>
-              <span>Cảm biến lật IMU 6 trục</span>
+            <div class="hero-stage-stats">
+              <div class="hero-stat-chip">
+                <strong>Lật mặt là chạy</strong>
+                <span>Công cụ “Không màn hình”</span>
+              </div>
+              <div class="hero-stat-chip">
+                <strong>6 mặt · 5 chế độ</strong>
+                <span>Cảm biến lật IMU 6 trục</span>
+              </div>
             </div>
 
-            <div class="hero-mode-strip" id="hero-mode-strip" aria-label="Xem nhanh các phương pháp">
-              <button class="mode-pill active" data-preview="marathon" style="--pill-color:#3867d6;">
+            <div class="hero-mode-strip" id="hero-mode-strip" aria-label="Chuyển đổi 5 mặt phương pháp trên CHRONO CUBE">
+              <button type="button" class="mode-pill active" data-preview="pomodoro" style="--pill-color:#3b82f6;">
+                <span class="swatch" style="background:#3b82f6;"></span>Pomodoro 25/5
+              </button>
+              <button type="button" class="mode-pill" data-preview="rule5217" style="--pill-color:#2dd4bf;">
+                <span class="swatch" style="background:#2dd4bf;"></span>52/17
+              </button>
+              <button type="button" class="mode-pill" data-preview="marathon" style="--pill-color:#3867d6;">
                 <span class="swatch" style="background:#3867d6;"></span>Marathon 90–120p
               </button>
-              <button class="mode-pill" data-preview="timeboxing" style="--pill-color:#f97316;">
+              <button type="button" class="mode-pill" data-preview="timeboxing" style="--pill-color:#f97316;">
                 <span class="swatch" style="background:#f97316;"></span>Timeboxing
               </button>
-              <a href="#showcase-3d" class="mode-pill" style="--pill-color:#3b82f6;">
-                <span class="swatch" style="background:#3b82f6;"></span>Pomodoro 25/5
-              </a>
-              <a href="#showcase-3d" class="mode-pill" style="--pill-color:#2dd4bf;">
-                <span class="swatch" style="background:#2dd4bf;"></span>52/17
-              </a>
-              <a href="#showcase-3d" class="mode-pill" style="--pill-color:#a78bfa;">
+              <button type="button" class="mode-pill" data-preview="flowtime" style="--pill-color:#a78bfa;">
                 <span class="swatch" style="background:#a78bfa;"></span>Flowtime
-              </a>
+              </button>
+            </div>
+
+            <div class="hero-mode-caption" id="hero-mode-caption">
+              <span><strong id="hero-caption-name">Pomodoro (25/5)</strong> · Phá vỡ trì hoãn bằng phiên 25 phút</span>
+              <span style="font-family:var(--font-mono);color:var(--text-ice);white-space:nowrap;">MẶT 01/05</span>
             </div>
           </div>
         </div>
@@ -164,7 +172,7 @@
             <span class="eyebrow"><span class="dot"></span>Interactive 3D Showcase · Three.js + GLB</span>
             <h2 class="section-title">Trình diễn mô hình 3D <span class="ice">CHRONO CUBE</span></h2>
             <p class="section-desc">
-              Kéo chuột xoay tự do 360°, chọn nhanh 1 trong 6 mặt để lật góc nhìn, hoặc bấm trực tiếp vào <strong>nút bấm vật lý trên khối lập phương</strong> để xem màn hình E-ink 3D cập nhật đồng hồ và viền LED theo thời gian thực.
+              Đúng tinh thần <strong>“Lật mặt là chạy”</strong>: kéo trực tiếp để lật khối lập phương 3D trên bàn hoặc nhấp vào bất kỳ mặt bên nào — cảm biến lật IMU 6 trục sẽ tự nhận diện mặt ngửa lên trên, đổi màu viền LED và <strong>tự động chạy đồng hồ E-ink ngay lập tức</strong>.
             </p>
           </div>
           <a href="product.html#studio-3d" class="btn btn-secondary">Mở trang Sản phẩm 3D đầy đủ ↗</a>
@@ -176,10 +184,10 @@
             <div class="viewport-topbar">
               <div class="viewport-status">
                 <span class="status-led"></span>
-                <span data-status-label>MẶT 01 · POMODORO (MẶT TRÊN)</span>
+                <span data-status-label>MẶT 01 ĐANG NGỬA · POMODORO</span>
               </div>
               <div class="viewport-tools">
-                <button class="tool-btn" data-cam-reset title="Đặt lại góc nhìn ban đầu">⌖ Reset góc nhìn</button>
+                <button class="tool-btn" data-cam-reset title="Đặt lại góc nhìn ban đầu">⌖ Reset</button>
                 <button class="tool-btn" data-cam-zoom-in title="Phóng to">＋</button>
                 <button class="tool-btn" data-cam-zoom-out title="Thu nhỏ">－</button>
                 <button class="tool-btn" data-cam-autorotate title="Bật/tắt tự động xoay">⟳ Tự xoay: TẮT</button>
@@ -191,10 +199,10 @@
                 <div class="spinner"></div>
                 <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text-ice);">Đang tải mô hình 3D chrono-cube.glb...</span>
               </div>
-              <div class="canvas-hint">🖱️ Kéo để xoay 360° · Cuộn để Zoom · Nhấp trực tiếp lên mặt màn hình hoặc nút nguồn</div>
+              <div class="canvas-hint">🎲 Kéo trực tiếp để LẬT khối lập phương (lật mặt lên là tự động chạy) · Hoặc bấm vào 1 mặt bên</div>
               <button class="canvas-hotspot-pill" data-physical-btn type="button">
-                <span>◉</span>
-                <span>Bấm nút vật lý</span>
+                <span>🎲</span>
+                <span>Lật mặt kế tiếp</span>
               </button>
             </div>
 
@@ -287,13 +295,13 @@
             </div>
           </div>
 
-          <figure class="glass-card group-photo-card">
+          <figure class="glass-card group-photo-card" id="home-group-photo" style="cursor:pointer;">
             <div class="group-photo-frame">
-              <img src="assets/images/team-group-photo.svg" alt="Ảnh tập thể Nhóm 02 – Cay 5 môn lớp 26C10" loading="lazy" />
+              <img src="assets/images/team-group-meet.png" alt="Ảnh tập thể 5 thành viên Nhóm 02 – Cay 5 môn họp trực tuyến" loading="lazy" />
             </div>
             <figcaption class="group-photo-caption">
-              <p>Ảnh tập thể Nhóm 02 – Cay 5 môn tại giảng đường ĐH Khoa học Tự nhiên (Học kỳ 2025–2026).</p>
-              <span class="tag">5 THÀNH VIÊN · 26C10</span>
+              <p>Ảnh tập thể đầy đủ 5 thành viên Nhóm 02 – Cay 5 môn trong buổi họp nhóm triển khai đồ án CHRONO CUBE (Học kỳ 2025–2026).</p>
+              <span class="tag">5/5 THÀNH VIÊN · 26C10</span>
             </figcaption>
           </figure>
         </div>
@@ -342,12 +350,12 @@
         <div class="section-header-row">
           <div class="section-header">
             <span class="eyebrow"><span class="dot"></span>Team Charter &amp; Governance</span>
-            <h2 class="section-title">Hợp đồng nhóm, Quy tắc &amp; <span class="ice">Kế hoạch giao tiếp</span></h2>
+            <h2 class="section-title">Biên bản họp thật, Hợp đồng &amp; <span class="ice">Kế hoạch giao tiếp</span></h2>
             <p class="section-desc">
-              Minh bạch hóa cam kết, quyền lợi, kỷ luật deadline và các kênh giao tiếp chính thức giúp Nhóm 02 vận hành mượt mà xuyên suốt học kỳ.
+              Lưu trữ công khai toàn bộ <strong>07 biên bản họp nhóm có chữ ký (PDF)</strong>, ảnh buổi họp thông qua Biên bản thành lập nhóm và các quy tắc vận hành của Nhóm 02 – Cay 5 môn.
             </p>
           </div>
-          <a href="about.html#governance" class="btn btn-secondary">Xem bản đầy đủ &amp; In PDF →</a>
+          <a href="about.html#governance" class="btn btn-secondary">Xem toàn bộ tài liệu nhóm →</a>
         </div>
 
         <div id="home-governance-mount"></div>
@@ -366,26 +374,207 @@
       window.CHRONO_UI.renderActivitiesGallery('home-activities-mount', true);
       window.CHRONO_UI.renderGovernance('home-governance-mount');
 
-      // Hero product preview toggle between official MARATHON.png & TIMEBOXING.png
-      const previewImg = document.getElementById('hero-product-preview');
-      const pills = document.querySelectorAll('#hero-mode-strip button[data-preview]');
-      const imgMap = {
-        marathon: 'assets/images/product-marathon.png',
-        timeboxing: 'assets/images/product-timeboxing.png'
-      };
-      pills.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          pills.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          if (previewImg && imgMap[btn.dataset.preview]) {
-            previewImg.style.opacity = '0.25';
-            setTimeout(() => {
-              previewImg.src = imgMap[btn.dataset.preview];
-              previewImg.style.opacity = '1';
-            }, 140);
-          }
+      // Group photo Lightbox click
+      const homeGroupPhoto = document.getElementById('home-group-photo');
+      if (homeGroupPhoto) {
+        homeGroupPhoto.addEventListener('click', () => {
+          window.CHRONO_UI.openLightbox(
+            'assets/images/team-group-meet.png',
+            'Ảnh tập thể đầy đủ 5 thành viên Nhóm 02 – Cay 5 môn (Lớp 26C10) trong buổi họp nhóm đồ án CHRONO CUBE.'
+          );
         });
+      }
+
+      // Hero 5-Mode Interactive Face Switcher (all 5 buttons flip & draw real E-ink faces in-place!)
+      const canvas = document.getElementById('hero-cube-canvas');
+      const stage = document.getElementById('hero-stage');
+      const captionEl = document.getElementById('hero-mode-caption');
+      const pills = document.querySelectorAll('#hero-mode-strip button[data-preview]');
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      const imgMarathon = new Image();
+      const imgTimeboxing = new Image();
+      imgMarathon.src = 'assets/images/product-marathon.png';
+      imgTimeboxing.src = 'assets/images/product-timeboxing.png';
+
+      const HERO_MODES = {
+        pomodoro:   { idx: '01', name: 'Pomodoro (25/5)',    desc: 'Phá vỡ trì hoãn bằng phiên 25 phút',     color: '#3b82f6' },
+        rule5217:   { idx: '02', name: 'Quy tắc 52/17',      desc: 'Tập trung sâu chuẩn khoa học năng suất', color: '#2dd4bf' },
+        marathon:   { idx: '03', name: 'Marathon (90–120p)', desc: 'Phiên bền bỉ cho dự án lớn & đề thi',    color: '#3867d6' },
+        timeboxing: { idx: '04', name: 'Timeboxing',         desc: 'Đóng khung thời gian cố định trực quan', color: '#f97316' },
+        flowtime:   { idx: '05', name: 'Flowtime (Đếm tiến)', desc: 'Tôn trọng mạch sáng tạo không ngắt quãng', color: '#a78bfa' }
+      };
+
+      let currentHeroMode = 'pomodoro';
+
+      function rr(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      function drawHeroCubeFace(modeKey) {
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        if (modeKey === 'marathon' && imgMarathon.complete && imgMarathon.naturalWidth) {
+          ctx.drawImage(imgMarathon, 0, 0, W, H);
+          return;
+        }
+        if (modeKey === 'timeboxing' && imgTimeboxing.complete && imgTimeboxing.naturalWidth) {
+          ctx.drawImage(imgTimeboxing, 0, 0, W, H);
+          return;
+        }
+        if (!imgMarathon.complete || !imgMarathon.naturalWidth) return;
+
+        // Draw authentic Chrono Cube white/charcoal hardware chassis from official render
+        ctx.drawImage(imgMarathon, 0, 0, W, H);
+
+        // Cleanly repaint only the recessed E-ink screen area (measured exact pixels: x=127..336, y=108..283)
+        const sx = 127, sy = 108, sw = 209, sh = 175;
+        ctx.save();
+        rr(ctx, sx, sy, sw, sh, 8);
+        const bg = ctx.createLinearGradient(sx, sy, sx + sw, sy + sh);
+        bg.addColorStop(0, '#babcbd');
+        bg.addColorStop(1, '#a9abac');
+        ctx.fillStyle = bg;
+        ctx.fill();
+
+        const cx = sx + sw / 2;
+        const ink = '#24272b';
+        ctx.fillStyle = ink;
+        ctx.strokeStyle = ink;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        if (modeKey === 'pomodoro') {
+          // Tomato vector icon
+          ctx.beginPath();
+          ctx.arc(cx, sy + 36, 13, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, sy + 23);
+          ctx.quadraticCurveTo(cx + 4, sy + 14, cx + 10, sy + 16);
+          ctx.stroke();
+
+          ctx.font = '800 17px "Be Vietnam Pro", sans-serif';
+          ctx.fillText('POMODORO', cx, sy + 69);
+
+          ctx.font = '800 44px "JetBrains Mono", monospace';
+          ctx.fillText('25:00', cx, sy + 111);
+
+          // Play circle icon matching MARATHON.png
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(cx, sy + 149, 15, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx - 4, sy + 143);
+          ctx.lineTo(cx + 8, sy + 149);
+          ctx.lineTo(cx - 4, sy + 155);
+          ctx.closePath();
+          ctx.fill();
+        } else if (modeKey === 'rule5217') {
+          // Hourglass icon matching Poster
+          ctx.beginPath();
+          ctx.moveTo(cx - 13, sy + 22);
+          ctx.lineTo(cx + 13, sy + 22);
+          ctx.lineTo(cx, sy + 36);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(cx - 13, sy + 50);
+          ctx.lineTo(cx + 13, sy + 50);
+          ctx.lineTo(cx, sy + 36);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.font = '800 17px "JetBrains Mono", monospace';
+          ctx.fillText('52/17', cx, sy + 72);
+
+          ctx.font = '800 44px "JetBrains Mono", monospace';
+          ctx.fillText('52:00', cx, sy + 114);
+
+          ctx.font = '600 12px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#3c4147';
+          ctx.fillText('DEEP WORK · 17M REST', cx, sy + 151);
+        } else if (modeKey === 'flowtime') {
+          // Stopwatch icon
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.arc(cx, sy + 36, 13, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillRect(cx - 5, sy + 19, 10, 3);
+          ctx.beginPath();
+          ctx.moveTo(cx, sy + 36);
+          ctx.lineTo(cx, sy + 28);
+          ctx.moveTo(cx, sy + 36);
+          ctx.lineTo(cx + 6, sy + 40);
+          ctx.stroke();
+
+          ctx.font = '800 17px "Be Vietnam Pro", sans-serif';
+          ctx.fillText('FLOWTIME', cx, sy + 70);
+
+          ctx.font = '800 40px "JetBrains Mono", monospace';
+          ctx.fillText('00:00 ↑', cx, sy + 110);
+
+          // Progress capsule
+          rr(ctx, sx + 26, sy + 141, sw - 52, 12, 6);
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          rr(ctx, sx + 29, sy + 144, (sw - 58) * 0.42, 6, 3);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function selectHeroMode(modeKey, animate = true) {
+        const meta = HERO_MODES[modeKey];
+        if (!meta) return;
+        currentHeroMode = modeKey;
+
+        pills.forEach((b) => b.classList.toggle('active', b.dataset.preview === modeKey));
+        if (stage) {
+          stage.style.background = `radial-gradient(circle at 50% 40%, ${meta.color}38, rgba(14, 23, 42, 0.58) 70%)`;
+        }
+        if (captionEl) {
+          captionEl.innerHTML = `
+            <span><strong>${meta.name}</strong> · ${meta.desc}</span>
+            <span style="font-family:var(--font-mono);color:var(--text-ice);white-space:nowrap;">MẶT ${meta.idx}/05</span>
+          `;
+        }
+
+        if (animate) {
+          canvas.classList.add('flipping');
+          setTimeout(() => {
+            drawHeroCubeFace(modeKey);
+            canvas.classList.remove('flipping');
+          }, 160);
+        } else {
+          drawHeroCubeFace(modeKey);
+        }
+      }
+
+      imgMarathon.onload = () => drawHeroCubeFace(currentHeroMode);
+      imgTimeboxing.onload = () => {
+        if (currentHeroMode === 'timeboxing') drawHeroCubeFace('timeboxing');
+      };
+
+      pills.forEach((btn) => {
+        btn.addEventListener('click', () => selectHeroMode(btn.dataset.preview, true));
       });
+      selectHeroMode('pomodoro', false);
     });
   </script>
 </body>

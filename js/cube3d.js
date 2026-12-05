@@ -1,9 +1,11 @@
 /* ==========================================================================
-   CHRONO CUBE · Interactive 3D Product Showcase (Three.js + GLTFLoader)
-   - Loads optimized multi-material assets/models/chrono-cube.glb (from Blender/STL)
-   - Renders 6 real-time dynamic E-Ink CanvasTextures flush in the 3D screen wells
-   - Supports 360° Orbit, smooth 6-face quick flip, physical 3D Power Button click,
-     live ticking timer, Work/Break switching, Zoom +/-, Reset Camera, Auto-Rotate
+   CHRONO CUBE · Interactive 3D Physical Flip-to-Run Showcase (Three.js + GLB)
+   - "Lật mặt là chạy": Drag the physical 3D cube directly to tumble & flip it!
+   - IMU 6-axis face sensor detects whichever face lands UP (+Y), snaps cleanly
+     onto the desk, shifts LED glow color, refreshes E-ink, and AUTO-STARTS!
+   - Clicking any side face or quick-flip button physically lifts & flips the
+     cube so that face turns UP (+Y) and begins counting immediately.
+   - Optional toggle to switch between "Lật khối" (Flip Mode) & "Soi 360°" (Orbit).
    ========================================================================== */
 
 import * as THREE from 'three';
@@ -13,16 +15,33 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const DATA = window.CHRONO_DATA;
 
-/* Exact camera vantage points to inspect each face cleanly while showing 3D depth */
-const CAMERA_PRESETS = {
-  hero:       { pos: [-2.45, 2.25, 2.85], target: [0, 0.02, 0] },
-  pomodoro:   { pos: [-0.25, 3.65, 1.15], target: [0, 0.25, 0] },
-  rule5217:   { pos: [0.22, 0.42, 3.65],  target: [0, 0.06, 0] },
-  marathon:   { pos: [-0.22, 0.42, -3.65], target: [0, 0.06, 0] },
-  timeboxing: { pos: [-3.65, 0.42, 0.22], target: [0, 0.06, 0] },
-  flowtime:   { pos: [3.65, 0.42, -0.22], target: [0, 0.06, 0] },
-  ultradian:  { pos: [0.35, -3.55, 1.35], target: [0, -0.15, 0] }
+/* Elevated 3/4 desk camera so the face-up (+Y) E-ink screen is always crystal clear */
+const DESK_CAMERA = { pos: [-2.05, 2.72, 2.55], target: [0, 0.04, 0] };
+
+/* Local outward normals of the 6 cube faces (matching chrono-cube.glb) */
+const FACE_NORMALS = {
+  pomodoro:   new THREE.Vector3(0, 1, 0),
+  rule5217:   new THREE.Vector3(0, 0, 1),
+  marathon:   new THREE.Vector3(0, 0, -1),
+  timeboxing: new THREE.Vector3(-1, 0, 0),
+  flowtime:   new THREE.Vector3(1, 0, 0),
+  ultradian:  new THREE.Vector3(0, -1, 0)
 };
+
+/* Target cube quaternions that rotate each face cleanly to World Up (+Y), reading right-side up */
+function buildFaceTargetQuaternions() {
+  const qx = (rad) => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), rad);
+  const qy = (rad) => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rad);
+  return {
+    pomodoro:   new THREE.Quaternion(),
+    rule5217:   qx(-Math.PI / 2),
+    marathon:   qx(-Math.PI / 2).multiply(qy(Math.PI)),
+    timeboxing: qx(-Math.PI / 2).multiply(qy(Math.PI / 2)),
+    flowtime:   qx(-Math.PI / 2).multiply(qy(-Math.PI / 2)),
+    ultradian:  qx(Math.PI)
+  };
+}
+const FACE_TARGET_QUATS = buildFaceTargetQuaternions();
 
 /* Exact screen well transforms measured directly from chrono-cube.glb */
 const SCREEN_LAYOUTS = [
@@ -46,7 +65,6 @@ function formatClock(totalSeconds, showHours = false) {
   return `${pad(mins)}:${pad(secs)}`;
 }
 
-/* Rounded rectangle helper for HTML5 Canvas */
 function roundRectPath(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -61,7 +79,6 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-/* Create a rounded Plane geometry so E-ink screens match the curved STL bezels */
 function createRoundedPlaneGeometry(w, h, r, segs = 8) {
   const shape = new THREE.Shape();
   const hw = w / 2;
@@ -87,21 +104,20 @@ function createRoundedPlaneGeometry(w, h, r, segs = 8) {
   return geo;
 }
 
-/* Draw authentic paper-like E-Ink display UI onto a 512x512 (or 512x360) canvas */
+/* Draw authentic paper-like E-Ink display UI onto each screen CanvasTexture */
 function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
   const ctx = canvas.getContext('2d');
   const W = canvas.width;
   const H = canvas.height;
 
-  // Paper-like matte E-ink base
   const grad = ctx.createLinearGradient(0, 0, W, H);
-  grad.addColorStop(0, '#e5e7e2');
-  grad.addColorStop(1, '#d6d9d3');
+  grad.addColorStop(0, isActiveFace ? '#eaece7' : '#dfe1dc');
+  grad.addColorStop(1, isActiveFace ? '#d9dcd6' : '#cfd2cc');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle E-ink micro-grain border
-  ctx.strokeStyle = 'rgba(28, 32, 38, 0.14)';
+  // Subtle E-ink bezel border (accent tint when active face is up)
+  ctx.strokeStyle = isActiveFace ? 'rgba(28, 32, 38, 0.26)' : 'rgba(28, 32, 38, 0.12)';
   ctx.lineWidth = 6;
   ctx.strokeRect(8, 8, W - 16, H - 16);
 
@@ -117,7 +133,6 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
   ctx.font = '600 18px "JetBrains Mono", monospace';
   ctx.fillStyle = inkSoft;
   ctx.textAlign = 'left';
-  // Battery icon
   ctx.strokeStyle = inkSoft;
   ctx.lineWidth = 2.4;
   roundRectPath(ctx, 28, 22, 34, 16, 4);
@@ -126,18 +141,16 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
   ctx.fillRect(32, 26, 24, 8);
   ctx.fillRect(63, 26, 3, 8);
 
-  // Running / Active indicator dot
   if (isActiveFace && state.running) {
     ctx.fillStyle = ink;
     ctx.beginPath();
     ctx.arc(84, 30, 5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillText('LIVE', 96, 31);
+    ctx.fillText('AUTO RUN', 96, 31);
   } else {
-    ctx.fillText(state.phase === 'break' ? 'BREAK' : 'FOCUS', 76, 31);
+    ctx.fillText(state.phase === 'break' ? 'BREAK' : 'FLIP UP', 76, 31);
   }
 
-  // Right status clock
   ctx.textAlign = 'right';
   const now = new Date();
   const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
@@ -146,9 +159,7 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
 
   const cx = W / 2;
 
-  // Mode-specific icon & layout matching official Poster & renders
   if (mode.id === 'pomodoro') {
-    // Tomato vector icon
     ctx.save();
     ctx.fillStyle = ink;
     ctx.beginPath();
@@ -169,7 +180,6 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
     ctx.font = '700 94px "JetBrains Mono", monospace';
     ctx.fillText(formatClock(state.seconds), cx, H * 0.61);
 
-    // Play / Pause circle button icon
     ctx.save();
     ctx.strokeStyle = ink;
     ctx.lineWidth = 4.5;
@@ -190,7 +200,6 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
     }
     ctx.restore();
   } else if (mode.id === 'rule5217') {
-    // Hourglass icon
     ctx.save();
     ctx.fillStyle = ink;
     ctx.beginPath();
@@ -215,9 +224,8 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
     ctx.fillStyle = ink;
     ctx.fillText(formatClock(state.seconds), cx, H * 0.69);
 
-    // Progress line
     const total = state.phase === 'break' ? mode.breakSeconds : mode.workSeconds;
-    const ratio = Math.max(0.02, Math.min(1, 1 - state.seconds / total));
+    const ratio = Math.max(0.03, Math.min(1, 1 - state.seconds / total));
     roundRectPath(ctx, 76, H * 0.85, W - 152, 12, 6);
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2.5;
@@ -226,7 +234,6 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
     ctx.fillStyle = ink;
     ctx.fill();
   } else if (mode.id === 'marathon') {
-    // Twin mountain peak icon (matches MARATHON.png)
     ctx.save();
     ctx.fillStyle = ink;
     ctx.beginPath();
@@ -255,7 +262,6 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
     const presetMins = Math.round((state.totalSeconds || mode.workSeconds) / 60);
     ctx.fillText(`ULTRADIAN BLOCK · ${presetMins} MIN`, cx, H * 0.85);
   } else if (mode.id === 'timeboxing') {
-    // 3 horizontal task bars icon (matches TIMEBOXING.png)
     ctx.save();
     ctx.fillStyle = ink;
     for (let i = 0; i < 3; i++) {
@@ -272,7 +278,6 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
     const elapsed = Math.max(0, total - state.seconds);
     const ratio = Math.max(0.05, Math.min(1, elapsed / total));
 
-    // Capsule progress bar (matching TIMEBOXING.png)
     const barW = W - 110;
     const barH = 38;
     const barX = 55;
@@ -291,7 +296,6 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
     ctx.fillStyle = ink;
     ctx.fillText(`${formatClock(elapsed)} / ${formatClock(total)}`, cx, H * 0.78);
   } else if (mode.id === 'flowtime') {
-    // Stopwatch icon
     ctx.save();
     ctx.strokeStyle = ink;
     ctx.lineWidth = 4.5;
@@ -325,7 +329,6 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
       H * 0.85
     );
   } else {
-    // Face 6: Ultradian / Base Status E-ink screen
     ctx.save();
     ctx.strokeStyle = ink;
     ctx.lineWidth = 5;
@@ -351,14 +354,13 @@ function drawEinkScreen(canvas, mode, state, isActiveFace, flashAlpha = 0) {
     ctx.fillText('E-INK · IMU 6-AXIS · USB-C', cx, H * 0.84);
   }
 
-  // Subtle E-ink dark invert flash during refresh
   if (flashAlpha > 0.01) {
     ctx.fillStyle = `rgba(22, 26, 33, ${flashAlpha * 0.55})`;
     ctx.fillRect(0, 0, W, H);
   }
 }
 
-/* Fallback procedural geometry if GLB cannot be fetched (e.g. file:// protocol) */
+/* Fallback procedural geometry if GLB cannot load */
 function buildProceduralCubeGroup() {
   const group = new THREE.Group();
   const upperMat = new THREE.MeshStandardMaterial({ color: 0xf0f2f5, roughness: 0.42, metalness: 0.02 });
@@ -367,7 +369,7 @@ function buildProceduralCubeGroup() {
   const ledMat = new THREE.MeshStandardMaterial({
     color: 0x3b82f6,
     emissive: new THREE.Color(0x3b82f6),
-    emissiveIntensity: 1.4,
+    emissiveIntensity: 1.5,
     roughness: 0.2
   });
   const btnMat = new THREE.MeshStandardMaterial({ color: 0xc8d0dc, roughness: 0.28, metalness: 0.45 });
@@ -384,7 +386,7 @@ function buildProceduralCubeGroup() {
   group.add(lower);
 
   const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.05, 1.66), bezelMat);
-  bezel.position.y = 1.00;
+  bezel.position.y = 1.0;
   bezel.name = 'TopBezel';
   group.add(bezel);
 
@@ -424,8 +426,19 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
   const inspector = rootEl.querySelector('[data-inspector]');
   const statusLabel = rootEl.querySelector('[data-status-label]');
   const physicalBtnHotspot = rootEl.querySelector('[data-physical-btn]');
+  const hintEl = rootEl.querySelector('.canvas-hint');
 
-  // Per-mode live timer states
+  // Inject live IMU flip status toast inside the 3D viewport
+  let imuToast = canvasWrap.querySelector('[data-imu-toast]');
+  if (!imuToast) {
+    imuToast = document.createElement('div');
+    imuToast.className = 'imu-toast';
+    imuToast.dataset.imuToast = '';
+    imuToast.textContent = '⚡ Cảm biến lật IMU: Lật mặt bất kỳ lên trên để tự động chạy';
+    canvasWrap.appendChild(imuToast);
+  }
+
+  // Per-mode live timer states (active face starts running immediately: "Lật mặt là chạy!")
   const timerStates = {};
   DATA.modes.forEach((m) => {
     timerStates[m.id] = {
@@ -440,13 +453,16 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
   let activeModeId =
     initialModeId && DATA.modes.some((m) => m.id === initialModeId) ? initialModeId : 'pomodoro';
 
+  // Interaction mode: 'flip' (default: drag directly flips the physical cube!) vs 'orbit' (inspect 360°)
+  let interactionMode = 'flip';
+
   /* ---------- Three.js Scene Setup ---------- */
   const scene = new THREE.Scene();
   const width = canvasWrap.clientWidth || 640;
   const height = canvasWrap.clientHeight || 460;
 
   const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-  camera.position.set(...CAMERA_PRESETS.hero.pos);
+  camera.position.set(...DESK_CAMERA.pos);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setSize(width, height);
@@ -456,73 +472,81 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   canvasWrap.appendChild(renderer.domElement);
 
-  // Clean studio IBL environment
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  // Lighting rig
-  const ambient = new THREE.AmbientLight(0xdbe8ff, 0.55);
+  const ambient = new THREE.AmbientLight(0xdbe8ff, 0.6);
   scene.add(ambient);
 
   const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
-  keyLight.position.set(4, 6, 5);
+  keyLight.position.set(4, 6.5, 5);
   scene.add(keyLight);
 
   const rimLight = new THREE.DirectionalLight(0x8bb6ff, 0.85);
-  rimLight.position.set(-5, 3, -4);
+  rimLight.position.set(-5, 3.2, -4);
   scene.add(rimLight);
 
-  const ledGlowLight = new THREE.PointLight(0x3b82f6, 2.2, 6.5);
-  ledGlowLight.position.set(0, 1.45, 0);
+  // Dynamic LED ambient glow hovering softly above the active face-up surface
+  const ledGlowLight = new THREE.PointLight(0x3b82f6, 2.4, 7.0);
+  ledGlowLight.position.set(0, 1.55, 0);
   scene.add(ledGlowLight);
 
-  // OrbitControls
+  // OrbitControls (zoom enabled always; rotate enabled only in 'orbit' inspection mode)
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.07;
   controls.enablePan = false;
-  controls.minDistance = 2.4;
-  controls.maxDistance = 6.5;
-  controls.autoRotate = false;
-  controls.autoRotateSpeed = 1.5;
+  controls.enableRotate = false; // Default: Flip Cube directly!
+  controls.minDistance = 2.6;
+  controls.maxDistance = 6.4;
+  controls.target.set(...DESK_CAMERA.target);
 
-  // Root cube container (for gentle hover bob + button feedback)
+  // Physical Cube Group that actually tumbles/flips on the virtual desk!
   const cubeRoot = new THREE.Group();
   scene.add(cubeRoot);
 
-  // Subtle floor shadow disc beneath cube
+  // Subtle floor shadow disc on the virtual desk beneath the cube
   const shadowCanvas = document.createElement('canvas');
   shadowCanvas.width = 256;
   shadowCanvas.height = 256;
   const sctx = shadowCanvas.getContext('2d');
-  const sgrad = sctx.createRadialGradient(128, 128, 14, 128, 128, 120);
-  sgrad.addColorStop(0, 'rgba(3, 8, 20, 0.55)');
-  sgrad.addColorStop(0.55, 'rgba(3, 8, 20, 0.22)');
+  const sgrad = sctx.createRadialGradient(128, 128, 14, 128, 128, 122);
+  sgrad.addColorStop(0, 'rgba(3, 8, 20, 0.6)');
+  sgrad.addColorStop(0.55, 'rgba(3, 8, 20, 0.24)');
   sgrad.addColorStop(1, 'rgba(3, 8, 20, 0)');
   sctx.fillStyle = sgrad;
   sctx.fillRect(0, 0, 256, 256);
   const shadowPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.4, 3.4),
+    new THREE.PlaneGeometry(3.45, 3.45),
     new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false })
   );
   shadowPlane.rotation.x = -Math.PI / 2;
-  shadowPlane.position.y = -1.28;
+  shadowPlane.position.y = -1.24;
   scene.add(shadowPlane);
 
-  /* ---------- Glowing LED Halo Strip & Dynamic E-Ink Screens ---------- */
-  let ledMaterials = [];
-  let powerButtonMesh = null;
-  let buttonPressProgress = 0;
+  // Glowing desk halo ring that reflects the active mode's LED color
+  const deskHaloMat = new THREE.MeshBasicMaterial({
+    color: 0x3b82f6,
+    transparent: true,
+    opacity: 0.22,
+    side: THREE.DoubleSide
+  });
+  const deskHalo = new THREE.Mesh(new THREE.RingGeometry(1.18, 1.34, 48), deskHaloMat);
+  deskHalo.rotation.x = -Math.PI / 2;
+  deskHalo.position.y = -1.23;
+  scene.add(deskHalo);
 
-  // Add crisp glowing LED outline frame on top bezel
+  /* ---------- Glowing LED Material & 6 Dynamic E-Ink Screens ---------- */
   const ledHaloMat = new THREE.MeshStandardMaterial({
     color: 0x3b82f6,
     emissive: new THREE.Color(0x3b82f6),
-    emissiveIntensity: 1.75,
+    emissiveIntensity: 1.8,
     roughness: 0.15,
     metalness: 0.05
   });
-  ledMaterials.push(ledHaloMat);
+
+  let powerButtonMesh = null;
+  let buttonPressProgress = 0;
 
   const screenMeshes = [];
   const screenEntries = {};
@@ -569,8 +593,16 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
     }
   }
 
-  /* ---------- Load Real Optimized GLB (with Seamless Fallback) ---------- */
-  function attachModel(modelGroup, sourceTag) {
+  function showImuToast(text) {
+    if (!imuToast) return;
+    imuToast.textContent = text;
+    imuToast.classList.remove('pulse');
+    void imuToast.offsetWidth;
+    imuToast.classList.add('pulse');
+  }
+
+  /* ---------- Load Optimized GLB Model ---------- */
+  function attachModel(modelGroup) {
     modelGroup.traverse((child) => {
       if (!child.isMesh) return;
       if (child.name === 'LedRing') {
@@ -588,7 +620,6 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
     });
     cubeRoot.add(modelGroup);
 
-    // Add an extra clickable invisible sphere over the front PowerButton for generous touch/click target
     const btnHitbox = new THREE.Mesh(
       new THREE.SphereGeometry(0.16, 16, 16),
       new THREE.MeshBasicMaterial({ visible: false })
@@ -599,9 +630,6 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
     screenMeshes.push(btnHitbox);
 
     if (loadingEl) loadingEl.classList.add('hidden');
-    if (statusLabel) {
-      statusLabel.dataset.source = sourceTag;
-    }
     refreshAllScreens();
     updateInspector();
   }
@@ -609,54 +637,55 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
   const loader = new GLTFLoader();
   loader.load(
     'assets/models/chrono-cube.glb',
-    (gltf) => {
-      attachModel(gltf.scene, 'GLB 3D (Blender)');
-    },
+    (gltf) => attachModel(gltf.scene),
     undefined,
-    () => {
-      attachModel(buildProceduralCubeGroup(), '3D Procedural Fallback');
-    }
+    () => attachModel(buildProceduralCubeGroup())
   );
 
-  /* ---------- Smooth Camera Glide ---------- */
+  /* ---------- Physical Cube Flip Animation & IMU Detection ---------- */
+  let flipAnim = null;
   let camAnim = null;
+  let autoSpinCube = false;
 
-  function flyCameraTo(presetKey) {
-    const preset = CAMERA_PRESETS[presetKey] || CAMERA_PRESETS.hero;
-    camAnim = {
-      startPos: camera.position.clone(),
-      endPos: new THREE.Vector3(...preset.pos),
-      startTarget: controls.target.clone(),
-      endTarget: new THREE.Vector3(...preset.target),
-      t: 0
-    };
+  const WORLD_UP = new THREE.Vector3(0, 1, 0);
+  const tmpNormal = new THREE.Vector3();
+
+  function detectTopFaceId() {
+    let bestId = activeModeId;
+    let bestDot = -2;
+    for (const [id, localN] of Object.entries(FACE_NORMALS)) {
+      tmpNormal.copy(localN).applyQuaternion(cubeRoot.quaternion);
+      const d = tmpNormal.dot(WORLD_UP);
+      if (d > bestDot) {
+        bestDot = d;
+        bestId = id;
+      }
+    }
+    return bestId;
   }
 
-  controls.addEventListener('start', () => {
-    camAnim = null;
-  });
-
-  /* ---------- Mode Switching & Physical Button Simulation ---------- */
-  function setActiveMode(modeId, animateCamera = true) {
+  function applyActiveMode(modeId, { autoStart = true, reason = 'flip' } = {}) {
     const mode = DATA.modes.find((m) => m.id === modeId);
     if (!mode) return;
     activeModeId = modeId;
 
-    // Update dynamic CSS variable & 3D LED glow color
-    document.documentElement.style.setProperty('--active-mode', mode.color);
-    const col = new THREE.Color(mode.color);
-    ledMaterials.forEach((m) => {
-      m.color.copy(col);
-      m.emissive.copy(col);
+    // Pause every other face; automatically START the face that just landed UP!
+    DATA.modes.forEach((m) => {
+      if (m.id !== modeId) timerStates[m.id].running = false;
     });
-    ledGlowLight.color.copy(col);
-
-    triggerEinkFlash(modeId);
-    if (animateCamera) {
-      flyCameraTo(modeId);
+    if (autoStart) {
+      timerStates[modeId].running = true;
     }
 
-    // Highlight active face button
+    document.documentElement.style.setProperty('--active-mode', mode.color);
+    const col = new THREE.Color(mode.color);
+    ledHaloMat.color.copy(col);
+    ledHaloMat.emissive.copy(col);
+    ledGlowLight.color.copy(col);
+    deskHaloMat.color.copy(col);
+
+    triggerEinkFlash(modeId);
+
     if (faceBar) {
       faceBar.querySelectorAll('.face-btn').forEach((b) => {
         b.classList.toggle('active', b.dataset.faceId === modeId);
@@ -664,11 +693,43 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
     }
 
     if (statusLabel) {
-      statusLabel.textContent = `MẶT 0${mode.faceIndex} · ${mode.name.toUpperCase()} (${mode.facePosition})`;
+      statusLabel.textContent = `MẶT 0${mode.faceIndex} ĐANG NGỬA · ${mode.name.toUpperCase()}`;
+    }
+
+    if (reason === 'flip') {
+      showImuToast(`⚡ Lật mặt thành công · Tự động chạy ${mode.name} (${mode.shortLabel})`);
+    } else if (reason === 'init') {
+      showImuToast(`⚡ Lật mặt là chạy · Đang chạy ${mode.name} — Kéo để lật sang mặt khác`);
     }
 
     refreshAllScreens();
     updateInspector();
+  }
+
+  function flipCubeToFace(modeId, autoStart = true) {
+    const targetQ = FACE_TARGET_QUATS[modeId];
+    if (!targetQ) return;
+    autoSpinCube = false;
+    updateAutoRotateBtn();
+
+    flipAnim = {
+      startQ: cubeRoot.quaternion.clone(),
+      endQ: targetQ.clone(),
+      t: 0,
+      liftHeight: 0.28,
+      onDone: () => applyActiveMode(modeId, { autoStart, reason: 'flip' })
+    };
+
+    // Gently re-center desk camera if user had zoomed/orbited far away
+    camAnim = {
+      startPos: camera.position.clone(),
+      endPos: new THREE.Vector3(...DESK_CAMERA.pos),
+      startTarget: controls.target.clone(),
+      endTarget: new THREE.Vector3(...DESK_CAMERA.target),
+      t: 0
+    };
+
+    showImuToast(`↻ Đang lật khối sang mặt ${DATA.modes.find((m) => m.id === modeId)?.name || ''}...`);
   }
 
   function pressPhysicalButton(action = 'toggle') {
@@ -679,10 +740,9 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
 
     if (action === 'toggle') {
       st.running = !st.running;
+      showImuToast(st.running ? `▶ Đang chạy ${mode.name}` : `⏸ Đã tạm dừng ${mode.name}`);
     } else if (action === 'phase') {
-      st.running = false;
       if (mode.id === 'marathon' && st.phase === 'work') {
-        // Cycle 90m -> 120m -> 180m -> Break 20m
         const presets = [90 * 60, 120 * 60, 180 * 60];
         st.presetIndex = (st.presetIndex + 1) % (presets.length + 1);
         if (st.presetIndex < presets.length) {
@@ -704,12 +764,15 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
         st.seconds = st.phase === 'break' ? mode.breakSeconds : mode.workSeconds;
         st.totalSeconds = st.seconds || 30 * 60;
       }
+      st.running = true;
+      showImuToast(`✦ Đã chuyển chu kỳ ${mode.name} · Tự động đếm`);
     } else if (action === 'reset') {
-      st.running = false;
       st.phase = 'work';
       st.presetIndex = 0;
       st.totalSeconds = mode.workSeconds || 30 * 60;
       st.seconds = mode.id === 'timeboxing' ? 15 * 60 : mode.workSeconds;
+      st.running = true;
+      showImuToast(`↺ Đã đặt lại ${mode.name} · Đang chạy`);
     }
 
     triggerEinkFlash(activeModeId);
@@ -717,41 +780,122 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
     updateInspector();
   }
 
-  /* ---------- Raycasting: Click 3D Button or Any Screen Face ---------- */
+  /* ---------- Direct Physical Drag-to-Flip + Click Raycasting ---------- */
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
-  let downXY = null;
+  let isDraggingCube = false;
+  let dragStart = null;
+  let prevDrag = null;
+  let totalDragDist = 0;
+
+  const camRight = new THREE.Vector3();
+  const camUp = new THREE.Vector3();
+  const deltaQuatX = new THREE.Quaternion();
+  const deltaQuatY = new THREE.Quaternion();
 
   renderer.domElement.addEventListener('pointerdown', (e) => {
-    downXY = { x: e.clientX, y: e.clientY };
+    dragStart = { x: e.clientX, y: e.clientY };
+    prevDrag = { x: e.clientX, y: e.clientY };
+    totalDragDist = 0;
+    if (interactionMode === 'flip') {
+      isDraggingCube = true;
+      flipAnim = null;
+      autoSpinCube = false;
+      updateAutoRotateBtn();
+      renderer.domElement.setPointerCapture(e.pointerId);
+    }
   });
 
-  renderer.domElement.addEventListener('pointerup', (e) => {
-    if (!downXY) return;
-    const dist = Math.hypot(e.clientX - downXY.x, e.clientY - downXY.y);
-    downXY = null;
-    if (dist > 6) return; // User was orbiting, not clicking
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    if (!isDraggingCube || !prevDrag) return;
+    const dx = e.clientX - prevDrag.x;
+    const dy = e.clientY - prevDrag.y;
+    prevDrag = { x: e.clientX, y: e.clientY };
+    totalDragDist += Math.hypot(dx, dy);
 
+    if (totalDragDist < 3) return;
+
+    // Rotate cube smoothly in world space relative to current camera axes
+    camera.updateMatrixWorld();
+    camRight.setFromMatrixColumn(camera.matrixWorld, 0).normalize();
+    camUp.setFromMatrixColumn(camera.matrixWorld, 1).normalize();
+
+    const speed = 0.0095;
+    deltaQuatY.setFromAxisAngle(camUp, dx * speed);
+    deltaQuatX.setFromAxisAngle(camRight, dy * speed);
+
+    cubeRoot.quaternion.premultiply(deltaQuatY).premultiply(deltaQuatX).normalize();
+    // Subtle hover lift while holding & flipping in air
+    cubeRoot.position.y = THREE.MathUtils.lerp(cubeRoot.position.y, 0.14, 0.25);
+
+    const previewFaceId = detectTopFaceId();
+    const previewMode = DATA.modes.find((m) => m.id === previewFaceId);
+    if (previewMode) {
+      showImuToast(`🧭 Cảm biến IMU: Thả tay để lật sang ${previewMode.name} (${previewMode.shortLabel})`);
+    }
+  });
+
+  function finishPointerInteraction(e) {
+    const wasDrag = totalDragDist > 8;
+    const hadStart = Boolean(dragStart);
+
+    if (isDraggingCube) {
+      isDraggingCube = false;
+      try {
+        renderer.domElement.releasePointerCapture(e.pointerId);
+      } catch (_) {}
+
+      if (wasDrag) {
+        // Snap magnetically to whichever face is now facing UP (+Y) and AUTO-RUN!
+        const landedFaceId = detectTopFaceId();
+        const targetQ = FACE_TARGET_QUATS[landedFaceId];
+        flipAnim = {
+          startQ: cubeRoot.quaternion.clone(),
+          endQ: targetQ.clone(),
+          t: 0,
+          liftHeight: 0.06,
+          onDone: () => applyActiveMode(landedFaceId, { autoStart: true, reason: 'flip' })
+        };
+        dragStart = null;
+        prevDrag = null;
+        return;
+      }
+    }
+
+    if (!hadStart || wasDrag) {
+      dragStart = null;
+      prevDrag = null;
+      return;
+    }
+
+    // Pure click (no drag): clicking a side face FLIPS it up & auto-runs!
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
 
     const hits = raycaster.intersectObjects(screenMeshes, false);
-    if (!hits.length) return;
-    const hit = hits[0].object;
-    if (hit.userData.isPowerButton) {
-      pressPhysicalButton('toggle');
-    } else if (hit.userData.screenModeId) {
-      if (hit.userData.screenModeId === activeModeId) {
+    if (hits.length) {
+      const hit = hits[0].object;
+      if (hit.userData.isPowerButton) {
         pressPhysicalButton('toggle');
-      } else {
-        setActiveMode(hit.userData.screenModeId, true);
+      } else if (hit.userData.screenModeId) {
+        if (hit.userData.screenModeId === activeModeId) {
+          pressPhysicalButton('toggle');
+        } else {
+          flipCubeToFace(hit.userData.screenModeId, true);
+        }
       }
     }
-  });
 
-  /* ---------- Build Face Selector Bar ---------- */
+    dragStart = null;
+    prevDrag = null;
+  }
+
+  renderer.domElement.addEventListener('pointerup', finishPointerInteraction);
+  renderer.domElement.addEventListener('pointercancel', finishPointerInteraction);
+
+  /* ---------- Build 6-Face Quick Flip Selector Bar ---------- */
   if (faceBar) {
     faceBar.innerHTML = DATA.modes
       .map(
@@ -766,7 +910,7 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
       .join('');
 
     faceBar.querySelectorAll('.face-btn').forEach((btn) => {
-      btn.addEventListener('click', () => setActiveMode(btn.dataset.faceId, true));
+      btn.addEventListener('click', () => flipCubeToFace(btn.dataset.faceId, true));
     });
   }
 
@@ -800,8 +944,8 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
         : st.phase === 'break'
           ? 'NGHỈ PHỤC HỒI'
           : st.running
-            ? 'ĐANG ĐẾM'
-            : 'SẴN SÀNG';
+            ? 'TỰ ĐỘNG CHẠY'
+            : 'ĐÃ TẠM DỪNG';
 
     const switchBtnLabel =
       mode.id === 'timeboxing'
@@ -814,8 +958,8 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
 
     inspector.innerHTML = `
       <div class="inspector-head">
-        <span class="mode-badge">MẶT 0${mode.faceIndex} · ${mode.facePosition}</span>
-        <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-muted);">E-INK + LED</span>
+        <span class="mode-badge">MẶT 0${mode.faceIndex} NGỬA LÊN · LẬT LÀ CHẠY</span>
+        <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">IMU 6-TRỤC</span>
       </div>
 
       <div class="eink-card eink-simulator">
@@ -834,7 +978,7 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
 
       <div class="sim-controls">
         <button class="sim-btn primary" data-sim="toggle">
-          ${st.running ? '⏸ Tạm dừng' : '▶ Bấm nút chạy'}
+          ${st.running ? '⏸ Tạm dừng' : '▶ Tiếp tục'}
         </button>
         <button class="sim-btn" data-sim="phase">${switchBtnLabel}</button>
         <button class="sim-btn" data-sim="reset">↺ Đặt lại</button>
@@ -858,7 +1002,7 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
 
       <div>
         <h4 style="font-size:0.78rem;font-family:var(--font-mono);text-transform:uppercase;color:var(--text-ice);margin-bottom:8px;">
-          Thao tác trên khối lập phương
+          Cơ chế “Lật mặt là chạy”
         </h4>
         <ul class="inspector-tips">
           ${mode.howToUse.map((tip) => `<li>${tip}</li>`).join('')}
@@ -871,41 +1015,87 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
     });
   }
 
-  /* ---------- Auxiliary Viewport Controls ---------- */
+  /* ---------- Auxiliary Viewport Controls & Flip/Orbit Toggle ---------- */
+  const toolsContainer = rootEl.querySelector('.viewport-tools');
   const resetBtn = rootEl.querySelector('[data-cam-reset]');
   const zoomInBtn = rootEl.querySelector('[data-cam-zoom-in]');
   const zoomOutBtn = rootEl.querySelector('[data-cam-zoom-out]');
   const autoRotateBtn = rootEl.querySelector('[data-cam-autorotate]');
 
+  // Inject Flip vs Inspect Camera mode toggle button
+  let modeToggleBtn = rootEl.querySelector('[data-flip-mode-toggle]');
+  if (toolsContainer && !modeToggleBtn) {
+    modeToggleBtn = document.createElement('button');
+    modeToggleBtn.className = 'tool-btn active';
+    modeToggleBtn.dataset.flipModeToggle = '';
+    modeToggleBtn.title = 'Chuyển giữa Lật trực tiếp khối lập phương và Xoay camera soi 360°';
+    modeToggleBtn.textContent = '🎲 Lật khối: BẬT';
+    toolsContainer.prepend(modeToggleBtn);
+  }
+
+  function updateInteractionUI() {
+    controls.enableRotate = interactionMode === 'orbit';
+    if (modeToggleBtn) {
+      modeToggleBtn.classList.toggle('active', interactionMode === 'flip');
+      modeToggleBtn.textContent = interactionMode === 'flip' ? '🎲 Lật khối: BẬT' : '👁️ Soi camera 360°';
+    }
+    if (hintEl) {
+      hintEl.textContent =
+        interactionMode === 'flip'
+          ? '🎲 Kéo trực tiếp để LẬT khối lập phương (lật mặt lên là tự động chạy) · Hoặc bấm vào 1 mặt bên'
+          : '👁️ Chế độ soi 360°: Kéo xoay camera quanh khối · Bấm thanh 6 mặt bên dưới để lật khối';
+    }
+  }
+
+  if (modeToggleBtn) {
+    modeToggleBtn.addEventListener('click', () => {
+      interactionMode = interactionMode === 'flip' ? 'orbit' : 'flip';
+      updateInteractionUI();
+    });
+  }
+
+  function updateAutoRotateBtn() {
+    if (!autoRotateBtn) return;
+    autoRotateBtn.classList.toggle('active', autoSpinCube);
+    autoRotateBtn.textContent = autoSpinCube ? '⟳ Tự xoay: BẬT' : '⟳ Tự xoay: TẮT';
+  }
+
   if (resetBtn) {
-    resetBtn.addEventListener('click', () => flyCameraTo('hero'));
+    resetBtn.addEventListener('click', () => {
+      flipCubeToFace('pomodoro', true);
+    });
   }
   if (zoomInBtn) {
     zoomInBtn.addEventListener('click', () => {
       const dir = camera.position.clone().sub(controls.target);
-      const nextLen = Math.max(controls.minDistance, dir.length() * 0.84);
-      dir.setLength(nextLen);
+      dir.setLength(Math.max(controls.minDistance, dir.length() * 0.84));
       camera.position.copy(controls.target).add(dir);
     });
   }
   if (zoomOutBtn) {
     zoomOutBtn.addEventListener('click', () => {
       const dir = camera.position.clone().sub(controls.target);
-      const nextLen = Math.min(controls.maxDistance, dir.length() * 1.18);
-      dir.setLength(nextLen);
+      dir.setLength(Math.min(controls.maxDistance, dir.length() * 1.18));
       camera.position.copy(controls.target).add(dir);
     });
   }
   if (autoRotateBtn) {
     autoRotateBtn.addEventListener('click', () => {
-      controls.autoRotate = !controls.autoRotate;
-      autoRotateBtn.classList.toggle('active', controls.autoRotate);
-      autoRotateBtn.textContent = controls.autoRotate ? '⟳ Tự xoay: BẬT' : '⟳ Tự xoay: TẮT';
+      autoSpinCube = !autoSpinCube;
+      updateAutoRotateBtn();
     });
   }
   if (physicalBtnHotspot) {
-    physicalBtnHotspot.addEventListener('click', () => pressPhysicalButton('toggle'));
+    // Repurpose hotspot pill to quick-flip to the NEXT method in sequence!
+    physicalBtnHotspot.innerHTML = '<span>🎲</span><span>Lật mặt kế tiếp</span>';
+    physicalBtnHotspot.addEventListener('click', () => {
+      const idx = DATA.modes.findIndex((m) => m.id === activeModeId);
+      const nextMode = DATA.modes[(idx + 1) % DATA.modes.length];
+      flipCubeToFace(nextMode.id, true);
+    });
   }
+
+  updateInteractionUI();
 
   /* ---------- Live 1-Second Timer Ticker ---------- */
   setInterval(() => {
@@ -920,7 +1110,6 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
         if (st.seconds > 0) {
           st.seconds -= 1;
         } else {
-          // Auto switch work <-> break when timer completes
           st.phase = st.phase === 'work' ? 'break' : 'work';
           st.seconds = st.phase === 'break' ? m.breakSeconds : m.workSeconds;
           triggerEinkFlash(m.id);
@@ -940,27 +1129,44 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
     requestAnimationFrame(animate);
     const dt = Math.min(0.05, clock.getDelta());
 
-    // Smooth camera glide interpolation
+    // Smooth physical cube flip & desk-settle animation
+    if (flipAnim) {
+      flipAnim.t = Math.min(1, flipAnim.t + dt * 2.35);
+      const ease = 1 - Math.pow(1 - flipAnim.t, 3);
+      cubeRoot.quaternion.slerpQuaternions(flipAnim.startQ, flipAnim.endQ, ease);
+      cubeRoot.position.y = Math.sin(flipAnim.t * Math.PI) * flipAnim.liftHeight;
+      if (flipAnim.t >= 1) {
+        cubeRoot.quaternion.copy(flipAnim.endQ);
+        cubeRoot.position.y = 0;
+        const done = flipAnim.onDone;
+        flipAnim = null;
+        if (done) done();
+      }
+    } else if (!isDraggingCube) {
+      cubeRoot.position.y = THREE.MathUtils.lerp(cubeRoot.position.y, 0, dt * 8);
+      if (autoSpinCube) {
+        cubeRoot.rotateOnWorldAxis(WORLD_UP, dt * 0.65);
+      }
+    }
+
+    // Smooth camera return
     if (camAnim) {
-      camAnim.t = Math.min(1, camAnim.t + dt * 2.1);
+      camAnim.t = Math.min(1, camAnim.t + dt * 2.4);
       const ease = 1 - Math.pow(1 - camAnim.t, 3);
       camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
       controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
       if (camAnim.t >= 1) camAnim = null;
     }
 
-    // Physical power button press spring animation
     if (buttonPressProgress > 0.001) {
       buttonPressProgress = Math.max(0, buttonPressProgress - dt * 4.5);
       if (powerButtonMesh) {
-        const push = Math.sin(buttonPressProgress * Math.PI) * 0.032;
-        powerButtonMesh.position.z = -push;
+        powerButtonMesh.position.z = -Math.sin(buttonPressProgress * Math.PI) * 0.032;
       }
     } else if (powerButtonMesh && powerButtonMesh.position.z !== 0) {
       powerButtonMesh.position.z = 0;
     }
 
-    // E-ink refresh flash decay
     let needsFlashRedraw = false;
     Object.values(screenEntries).forEach((entry) => {
       if (entry.flash > 0.01) {
@@ -970,16 +1176,15 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
     });
     if (needsFlashRedraw) refreshAllScreens();
 
-    // Gentle LED breathing pulse when active timer is running
     const activeState = timerStates[activeModeId];
-    const pulse = activeState && activeState.running ? 1.65 + Math.sin(clock.elapsedTime * 3.4) * 0.45 : 1.35;
+    const pulse = activeState && activeState.running ? 1.7 + Math.sin(clock.elapsedTime * 3.4) * 0.45 : 1.25;
     ledHaloMat.emissiveIntensity = pulse;
+    deskHaloMat.opacity = activeState && activeState.running ? 0.24 + Math.sin(clock.elapsedTime * 3.4) * 0.08 : 0.14;
 
     controls.update();
     renderer.render(scene, camera);
   }
 
-  // Handle container resize cleanly
   const ro = new ResizeObserver(() => {
     const w = canvasWrap.clientWidth;
     const h = canvasWrap.clientHeight;
@@ -990,19 +1195,18 @@ export function initChronoCubeShowcase(rootEl, initialModeId) {
   });
   ro.observe(canvasWrap);
 
-  // Initialize active mode without losing hero isometric framing unless URL specifies a mode
-  setActiveMode(activeModeId, Boolean(initialModeId));
+  // Set initial orientation cleanly and auto-start initial face ("Lật mặt là chạy")
+  cubeRoot.quaternion.copy(FACE_TARGET_QUATS[activeModeId]);
+  applyActiveMode(activeModeId, { autoStart: true, reason: 'init' });
   animate();
 
-  // Expose public method for external triggers (e.g. "Xem mặt này trên 3D" buttons)
   rootEl.chronoController = {
-    selectMode: (id) => setActiveMode(id, true),
-    resetView: () => flyCameraTo('hero'),
+    selectMode: (id) => flipCubeToFace(id, true),
+    resetView: () => flipCubeToFace('pomodoro', true),
     pressButton: () => pressPhysicalButton('toggle')
   };
 }
 
-// Auto-boot any [data-chrono-showcase] element on the page
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
   const urlMode = params.get('mode');

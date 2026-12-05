@@ -69,13 +69,13 @@
             </div>
           </div>
 
-          <figure class="glass-card group-photo-card">
+          <figure class="glass-card group-photo-card" id="about-group-photo" style="cursor:pointer;">
             <div class="group-photo-frame">
-              <img src="assets/images/team-group-photo.svg" alt="Ảnh chụp tập thể Nhóm 02 – Cay 5 môn" />
+              <img src="assets/images/team-group-meet.png" alt="Ảnh tập thể 5 thành viên Nhóm 02 – Cay 5 môn họp trực tuyến" />
             </div>
             <figcaption class="group-photo-caption">
-              <p>Ảnh chụp chung của cả 5 thành viên Nhóm 02 – Cay 5 môn trong học kỳ 2025–2026 (Lớp 26C10 · HCMUS).</p>
-              <span class="tag">GROUP PHOTO · 26C10</span>
+              <p>Ảnh tập thể đầy đủ 5 thành viên Nhóm 02 – Cay 5 môn trong buổi họp nhóm triển khai đồ án CHRONO CUBE (Lớp 26C10 · HCMUS).</p>
+              <span class="tag">5/5 THÀNH VIÊN · 26C10</span>
             </figcaption>
           </figure>
         </div>
@@ -105,9 +105,9 @@
         <div class="section-header-row">
           <div class="section-header">
             <span class="eyebrow"><span class="dot"></span>Team Charter &amp; Governance</span>
-            <h2 class="section-title">Hợp đồng nhóm, Quy tắc &amp; <span class="ice">Kế hoạch giao tiếp</span></h2>
+            <h2 class="section-title">Biên bản họp thật, Hợp đồng &amp; <span class="ice">Kế hoạch giao tiếp</span></h2>
             <p class="section-desc">
-              Văn bản cam kết chính thức được 5 thành viên thống nhất ngay từ tuần đầu thành lập nhóm, làm chuẩn mực xuyên suốt quá trình học tập và thực hiện đồ án.
+              Lưu trữ đầy đủ ảnh buổi họp lập Biên bản thành lập nhóm, <strong>07 biên bản họp tuần chính thức (PDF có chữ ký Trưởng nhóm &amp; Thư ký)</strong> cùng quy tắc vận hành của Nhóm 02 – Cay 5 môn.
             </p>
           </div>
           <button class="btn btn-secondary" onclick="window.print()">🖨️ In / Lưu PDF tài liệu</button>
@@ -182,6 +182,16 @@
       if (sitemapFig) {
         sitemapFig.addEventListener('click', () => {
           window.CHRONO_UI.openLightbox('assets/images/sitemap.webp', 'Sitemap Website CHRONO CUBE – Nhóm 02 (Cay 5 môn)');
+        });
+      }
+
+      const aboutGroupPhoto = document.getElementById('about-group-photo');
+      if (aboutGroupPhoto) {
+        aboutGroupPhoto.addEventListener('click', () => {
+          window.CHRONO_UI.openLightbox(
+            'assets/images/team-group-meet.png',
+            'Ảnh tập thể đầy đủ 5 thành viên Nhóm 02 – Cay 5 môn trong buổi họp nhóm triển khai đồ án CHRONO CUBE.'
+          );
         });
       }
     });

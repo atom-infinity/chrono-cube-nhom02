@@ -1,6 +1,7 @@
 /* ==========================================================================
    CHRONO CUBE · Nhóm 02 – Cay 5 môn
    Structured Data Layer (Single Source of Truth)
+   Synced with official 7 Meeting Minutes PDFs, Poster & Class Media
    ========================================================================== */
 
 window.CHRONO_DATA = {
@@ -16,9 +17,9 @@ window.CHRONO_DATA = {
     school: 'ĐH Khoa học Tự nhiên – ĐHQG-HCM (HCMUS)',
     advisors: 'Cô Lê Thu Thảo & Thầy Đặng Hoài Thương',
     academicYear: '2025 – 2026',
-    groupPhoto: 'assets/images/team-group-photo.svg',
+    groupPhoto: 'assets/images/team-group-meet.png',
     groupPhotoCaption:
-      'Tập thể Nhóm 02 – Cay 5 môn (Lớp 26C10) trong buổi triển khai đồ án CHRONO CUBE học kỳ 2025–2026 tại ĐH Khoa học Tự nhiên – ĐHQG-HCM.',
+      'Ảnh tập thể đầy đủ 5 thành viên Nhóm 02 – Cay 5 môn (Lớp 26C10) trong buổi họp trực tuyến Google Meet triển khai đồ án CHRONO CUBE.',
     mission:
       'Xây dựng môi trường làm việc nhóm minh bạch, tôn trọng phản biện và cùng nhau tạo ra giải pháp công nghệ hữu ích, giải quyết trực diện nỗi đau trì hoãn và mất tập trung của học sinh, sinh viên.',
     vision:
@@ -45,9 +46,9 @@ window.CHRONO_DATA = {
       principle:
         'Kỹ thuật Pomodoro (Francesco Cirillo) chia thời gian thành các "quả cà chua" 25 phút không gián đoạn, xen kẽ 5 phút nghỉ ngắn và 15–30 phút nghỉ dài sau 4 chu kỳ. Việc giới hạn phiên ở ngưỡng ngắn làm giảm áp lực tâm lý khi bắt đầu (hiệu ứng Zeigarnik & quy tắc 5 phút).',
       howToUse: [
-        'Đặt mặt POMODORO hướng lên trên — viền LED chuyển Xanh dương và màn hình E-ink hiển thị 25:00.',
-        'Nhấn nút vật lý mặt trước (hoặc bấm mô phỏng) để bắt đầu đếm ngược hoặc chuyển đổi phiên Làm việc / Nghỉ ngắn 5:00.',
-        'Khi kết thúc chu kỳ, viền LED nhấp nháy nhẹ nhắc bạn rời mắt khỏi bàn học để não bộ tái tạo năng lượng.'
+        'Lật mặt POMODORO hướng lên trên — cảm biến lật IMU tự nhận diện, viền LED chuyển Xanh dương và bộ đếm 25:00 tự động chạy ngay lập tức.',
+        'Lật sang mặt khác bất kỳ lúc nào để chuyển phương pháp, hoặc chạm nhẹ vào mặt trên nếu muốn tạm dừng / chuyển phiên nghỉ 5:00.',
+        'Khi kết thúc chu kỳ, viền LED nhấp nháy dịu nhắc bạn rời mắt khỏi bàn học để tái tạo năng lượng.'
       ]
     },
     {
@@ -68,9 +69,9 @@ window.CHRONO_DATA = {
       principle:
         'Nghiên cứu thống kê của DeskTime cho thấy nhóm 10% người làm việc hiệu quả nhất không làm việc lâu hơn mà làm việc theo nhịp 52 phút tập trung toàn lực và 17 phút tách hẳn khỏi màn hình. Đủ dài để vào mạch tư duy sâu (Deep Work), đủ nghỉ để tránh cạn kiệt nhận thức.',
       howToUse: [
-        'Lật mặt 52/17 (có biểu tượng đồng hồ cát) lên trên — LED chuyển màu Ngọc lam dịu mắt.',
-        'Bấm nút để kích hoạt bộ đếm 52:00, hoặc bấm chuyển sang đồng hồ nghỉ 17:00 để đi lại, uống nước.',
-        'Không dùng điện thoại trong 17 phút nghỉ để đảm bảo não bộ thật sự hồi phục trước phiên kế tiếp.'
+        'Lật mặt 52/17 (biểu tượng đồng hồ cát) hướng lên trên — viền LED chuyển Ngọc lam và bộ đếm 52:00 tự động kích hoạt ngay.',
+        'Không cần thao tác mở điện thoại hay bấm nút khởi động rườm rà.',
+        'Dành trọn 17 phút nghỉ rời khỏi màn hình để não bộ hồi phục hoàn toàn trước phiên tiếp theo.'
       ]
     },
     {
@@ -90,11 +91,11 @@ window.CHRONO_DATA = {
       cycleSpec: '90 – 120 phút liên tục · Nghỉ sâu 20–30 phút',
       bestFor: 'Làm bài thi thử, thiết kế 3D/đồ án, viết tiểu luận dài hoặc sprint giải quyết bài toán lớn.',
       principle:
-        'Chế độ Marathon tận dụng trọn vẹn một chu kỳ siêu nhịp (Ultradian Cycle) từ 90 đến 120 phút — khoảng thời gian tối đa vỏ não trước trán duy trì sự tập trung cao độ trước khi suy giảm hiệu suất. Nhấn nút vật lý để chuyển linh hoạt giữa mốc 90 phút (1:30:00) và 120 phút (2:00:00).',
+        'Chế độ Marathon tận dụng trọn vẹn một chu kỳ siêu nhịp (Ultradian Cycle) từ 90 đến 120 phút — khoảng thời gian tối đa vỏ não trước trán duy trì sự tập trung cao độ trước khi suy giảm hiệu suất. Có thể chuyển linh hoạt giữa mốc 90 phút, 120 phút hoặc 3:00:00.',
       howToUse: [
-        'Lật mặt MARATHON (biểu tượng đỉnh núi) — viền LED chuyển Xanh Royal đậm tạo không gian tĩnh tại.',
-        'Nhấn nút chế độ để chọn nhanh khung 90 phút, 120 phút hoặc 3:00:00 (như phiên mô phỏng đề thi).',
-        'Khi hoàn tất, bắt buộc dành 20–30 phút nghỉ sâu để phòng tránh kiệt sức (Burnout).'
+        'Lật mặt MARATHON (biểu tượng đỉnh núi) lên trên — viền LED sáng Xanh Royal đậm và tự động đếm ngược phiên tập trung sâu.',
+        'Có thể đổi nhanh mốc 90 phút / 120 phút / 180 phút trong bảng điều khiển phụ bên cạnh.',
+        'Sau khi kết thúc phiên Marathon, dành 20–30 phút nghỉ sâu để phòng tránh kiệt sức (Burnout).'
       ]
     },
     {
@@ -115,9 +116,9 @@ window.CHRONO_DATA = {
       principle:
         'Dựa trên Định luật Parkinson ("Công việc tự giãn ra để lấp đầy quỹ thời gian cho phép"), Timeboxing cấp một hộp thời gian cố định cho từng nhiệm vụ kèm thanh tiến độ E-ink trực quan. Khi hết khung giờ, bạn dừng lại đánh giá và chuyển việc thay vì sa đà vô tận.',
       howToUse: [
-        'Lật mặt TIMEBOXING — viền LED sáng Cam hổ phách, màn hình E-ink hiển thị thanh tiến độ cùng tỷ lệ thời gian (ví dụ 15:00 / 30:00).',
-        'Nhấn nút vật lý để bắt đầu hoặc xoay vòng mốc khung giờ 30 phút / 45 phút / 60 phút.',
-        'Quan sát thanh tiến độ thu hẹp giúp ước lượng tốc độ làm việc mà không cần nhìn điện thoại.'
+        'Lật mặt TIMEBOXING lên trên — viền LED chuyển Cam hổ phách và thanh tiến độ E-ink bắt đầu chạy tự động.',
+        'Quan sát thanh tiến độ thu hẹp giúp cảm nhận tốc độ làm việc mà không cần nhìn đồng hồ điện thoại.',
+        'Có thể chuyển đổi nhanh giữa các hộp thời gian 30 phút, 45 phút hoặc 60 phút.'
       ]
     },
     {
@@ -136,17 +137,17 @@ window.CHRONO_DATA = {
       cycleSpec: 'Đếm tiến tự do · Gợi ý thời gian nghỉ tương ứng (~20%)',
       bestFor: 'Sáng tạo thiết kế, viết lách, nghiên cứu sáng tạo — nơi chuông báo cắt ngang dễ phá vỡ cảm hứng.',
       principle:
-        'Kỹ thuật Flowtime (Zoe Read-Bivens) khắc phục nhược điểm ngắt mạch của Pomodoro: đồng hồ đếm tiến từ 00:00 cho đến khi bạn tự cảm thấy giảm tập trung. Sau khi bấm dừng, CHRONO CUBE tự đề xuất quãng nghỉ tương ứng (5p nếu làm <25p, 10p nếu 25–50p, 15p nếu >50p).',
+        'Kỹ thuật Flowtime (Zoe Read-Bivens) khắc phục nhược điểm ngắt mạch của Pomodoro: đồng hồ tự động đếm tiến từ 00:00 cho đến khi bạn tự cảm thấy giảm tập trung. Khi dừng, CHRONO CUBE tự đề xuất quãng nghỉ tương ứng (5p nếu làm <25p, 10p nếu 25–50p, 15p nếu >50p).',
       howToUse: [
-        'Lật mặt FLOWTIME (biểu tượng đồng hồ bấm giờ) — viền LED chuyển Tím oải hương nhẹ nhàng.',
-        'Bấm nút để bắt đầu đếm tiến mà không có áp lực đếm ngược.',
-        'Khi cảm thấy mệt, bấm nút chuyển sang chế độ Nghỉ để máy tính toán tự động quãng nghỉ tối ưu.'
+        'Lật mặt FLOWTIME (biểu tượng đồng hồ bấm giờ) lên trên — LED chuyển Tím oải hương và tự đếm tiến không gây áp lực.',
+        'Tận hưởng trọn vẹn mạch sáng tạo (Flow State) mà không bị chuông cắt ngang.',
+        'Khi thấy mệt, chuyển sang phiên Nghỉ hoặc úp mặt đáy để nhận gợi ý thời gian hồi phục phù hợp.'
       ]
     },
     {
       id: 'ultradian',
       faceIndex: 6,
-      facePosition: 'Mặt Đáy (-Z)',
+      facePosition: 'Mặt Đáy (-Y)',
       name: 'Ultradian & Base',
       shortLabel: '90 / 20 · E-Ink',
       tagline: 'Chu kỳ sinh học 90/20 & Chân đế chống trượt',
@@ -157,106 +158,40 @@ window.CHRONO_DATA = {
       defaultDisplay: '90 / 20',
       iconType: 'wave',
       cycleSpec: 'Nhịp sinh học Ultradian 90/20 · 4 đệm silicone + USB-C',
-      bestFor: 'Theo dõi nhịp sinh học tổng thể, xem trạng thái pin/chế độ chờ và bảo vệ mặt bàn.',
+      bestFor: 'Theo dõi nhịp sinh học tổng thể, chế độ chờ Standby và bảo vệ mặt bàn.',
       principle:
-        'Mặt thứ 6 vừa đóng vai trò chân đế vững chắc với 4 đệm cao su chống trượt, cảm biến gia tốc 6 trục (IMU) nhận diện góc lật tức thì, vừa tích hợp trạng thái nghỉ/tổng quan chu kỳ Ultradian Rhythms (90 phút hoạt động đỉnh cao – 20 phút phục hồi sinh học theo nghiên cứu của Nathaniel Kleitman).',
+        'Mặt thứ 6 vừa đóng vai trò chân đế vững chắc với 4 đệm cao su chống trượt, cảm biến gia tốc 6 trục (IMU) nhận diện góc lật tức thì, vừa tích hợp màn hình E-ink hiển thị chu kỳ Ultradian Rhythms (90 phút hoạt động đỉnh cao – 20 phút phục hồi sinh học theo Nathaniel Kleitman).',
       howToUse: [
-        'Úp mặt đáy khi đặt ở chế độ chờ (Standby) hoặc lật ngược để kiểm tra thông số pin, nhịp Ultradian 90/20 và phiên tập trung trong ngày.',
-        'Bấm nút nguồn mặt trước 3 giây để bật/tắt thiết bị, sạc nhanh qua cổng USB-C phía dưới phải.',
-        'Màn hình E-ink tiết kiệm điện năng giữ nguyên nội dung hiển thị ngay cả khi nghỉ, thời lượng pin lên đến nhiều tuần.'
+        'Lật mặt đáy lên trên để xem nhanh thông số nhịp Ultradian 90/20, tình trạng pin và cảm biến IMU.',
+        'Úp mặt đáy xuống bàn khi đặt ở trạng thái nghỉ hoặc sạc nhanh qua cổng USB-C mặt trước.',
+        'Màn hình E-ink tiết kiệm điện năng giữ nguyên nội dung hiển thị rõ nét như giấy in.'
       ]
     }
   ],
 
-  /* 5 Official Members of Nhóm 02 – Cay 5 môn */
+  /* 5 Official Members (1 Trưởng nhóm duy nhất: Phú Minh · Thư ký: Phước Bảo · 3 Thành viên) */
   members: [
-    {
-      id: 'huynh-thi-thanh-van',
-      name: 'Huỳnh Thị Thanh Vân',
-      shortName: 'Thanh Vân',
-      mssv: '26127498',
-      classCode: '26C10',
-      email: '26127498@student.hcmus.edu.vn',
-      roleShort: 'Nhóm trưởng · 3D & Poster',
-      roleFull: 'Nhóm trưởng (tiếp nhận điều phối), Thiết kế 3D & Poster',
-      accent: '#3b82f6',
-      avatar: 'assets/images/member-van.jpg',
-      bio: 'Đảm nhận vai trò đầu mối điều phối cùng ban cán sự nhóm, đồng thời là người trực tiếp thổi hồn thẩm mỹ cho mô hình 3D Blender và Poster truyền thông chính thức của CHRONO CUBE.',
-      skills: ['Thiết kế 3D (Blender)', 'Thiết kế Poster & Đồ họa', 'Điều phối dự án', 'Thuyết trình trực quan'],
-      hobbies: ['Vẽ minh họa & thiết kế sản phẩm', 'Chụp ảnh góc tối giản', 'Nghe nhạc Lo-fi khi chạy deadline'],
-      motto: '“Thiết kế tốt không chỉ để ngắm nhìn, mà để giải quyết một vấn đề có thật một cách tinh tế.”',
-      contributions: [
-        'Dựng mô hình 3D CHRONO CUBE (file .blend / .stl) với 6 mặt chức năng, màn hình E-ink và viền LED.',
-        'Thiết kế Poster CHRONO CUBE 5-in-1 và hệ thống nhận diện màu sắc, logo của Nhóm 02.',
-        'Tiếp nhận thông tin từ giảng viên, điều phối phân công và kiểm duyệt chất lượng đầu ra trước mỗi mốc nộp.'
-      ],
-      classActivityRole: 'Thiết kế khung kết cấu trong thử thách Xây cầu giấy và phác thảo cơ chế giảm chấn cho Thử thách Thả trứng.'
-    },
     {
       id: 'hoang-nguyen-phu-minh',
       name: 'Hoàng Nguyễn Phú Minh',
       shortName: 'Phú Minh',
       mssv: '26127283',
       classCode: '26C10',
-      email: '26127283@student.hcmus.edu.vn',
-      roleShort: 'Nhóm trưởng · Kỹ thuật Web',
-      roleFull: 'Nhóm trưởng (Điều phối chung & Kỹ thuật Website)',
+      email: 'minh231008@gmail.com',
+      roleShort: 'Trưởng nhóm · Web & Điều phối',
+      roleFull: 'Trưởng nhóm – Điều phối chung, Sitemap & Kỹ thuật Website',
       accent: '#2dd4bf',
       avatar: 'assets/images/member-minh.jpg',
-      bio: 'Đồng nhóm trưởng phụ trách tổ chức họp định kỳ, xây dựng kiến trúc website, tối ưu mô hình 3D lên web (Three.js / GLB) và quản lý mã nguồn trên GitHub.',
-      skills: ['Phát triển Web (HTML/CSS/JS)', 'Three.js & Đồ họa 3D Web', 'Quản lý Git/GitHub', 'Tổ chức & Quản trị nhóm'],
-      hobbies: ['Xây dựng sản phẩm web tương tác', 'Tìm hiểu công cụ năng suất', 'Cầu lông & nghe podcast công nghệ'],
+      bio: 'Trưởng nhóm duy nhất của Nhóm 02 – Cay 5 môn, phụ trách điều phối toàn bộ 7 phiên họp tuần, soạn thảo Biên bản thành lập nhóm bằng LaTeX, xây dựng kiến trúc Sitemap, phát triển & kiểm thử Website CHRONO CUBE 3D và tổng hợp báo cáo.',
+      skills: ['Quản trị & Điều phối nhóm', 'Phát triển Web (HTML/CSS/JS)', 'Three.js & Đồ họa 3D Web', 'LaTeX & Quản lý GitHub'],
+      hobbies: ['Xây dựng sản phẩm web tương tác', 'Tìm hiểu công cụ năng suất', 'Cầu lông & công nghệ'],
       motto: '“Kỷ luật nhỏ lặp lại mỗi ngày tạo nên sự khác biệt lớn khi về đích.”',
       contributions: [
-        'Điều phối tiến độ chung, xây dựng Sitemap website và triển khai mã nguồn trang web giới thiệu Nhóm 02.',
-        'Tối ưu hóa mô hình 3D CHRONO CUBE sang định dạng GLB nhẹ mượt và lập trình trình diễn 3D tương tác 6 mặt.',
-        'Thiết lập kho lưu trữ GitHub và quy trình cộng tác tài nguyên cho cả nhóm.'
+        'Điều hành 7 buổi họp nhóm định kỳ, phân công nhiệm vụ và đánh giá tiến độ hàng tuần (ký xác nhận vai trò Trưởng nhóm).',
+        'Soạn thảo Biên bản thành lập nhóm trên Overleaf (LaTeX), phác thảo Sitemap và lập trình hoàn thiện Website CHRONO CUBE 3D.',
+        'Tối ưu hóa mô hình 3D sang định dạng GLB nhẹ mượt, kiểm thử đa thiết bị và phụ trách phần Giới thiệu & rà soát tổng thể cuốn báo cáo.'
       ],
-      classActivityRole: 'Điều phối thời gian thi đấu, phân chia công đoạn lắp ráp trong thử thách Xây cầu giấy và kiểm thử độ bền Thả trứng.'
-    },
-    {
-      id: 'nguyen-tuan-anh',
-      name: 'Nguyễn Tuấn Anh',
-      shortName: 'Tuấn Anh',
-      mssv: '26127026',
-      classCode: '26C10',
-      email: '26127026@student.hcmus.edu.vn',
-      roleShort: 'Thành viên · Nghiên cứu',
-      roleFull: 'Thành viên – Nghiên cứu phương pháp & Nội dung học thuật',
-      accent: '#3867d6',
-      avatar: 'assets/images/member-anh.jpg',
-      bio: 'Chuyên trách tìm hiểu cơ sở tâm lý học đằng sau sự trì hoãn, mất tập trung, Burnout và hệ thống hóa 5 phương pháp quản lý thời gian khoa học tích hợp trong CHRONO CUBE.',
-      skills: ['Nghiên cứu tài liệu', 'Tổng hợp & Biên tập nội dung', 'Tư duy phản biện', 'Phân tích tâm lý học hành vi'],
-      hobbies: ['Đọc sách tâm lý học & khoa học', 'Chơi cờ vua', 'Khám phá quán cà phê yên tĩnh học bài'],
-      motto: '“Hiểu đúng cơ chế vận hành của bộ não là bước đầu tiên để làm chủ thời gian.”',
-      contributions: [
-        'Nghiên cứu và đối chiếu cơ sở khoa học của Pomodoro, 52/17, Marathon/Ultradian, Timeboxing và Flowtime.',
-        'Biên soạn nội dung phân tích Tính khả thi, góc độ tâm lý học và trải nghiệm "Không màn hình" (Screen-free).',
-        'Xây dựng kịch bản thuyết trình và bộ câu hỏi phản biện cho buổi báo cáo đồ án.'
-      ],
-      classActivityRole: 'Tính toán phân bố tải trọng dầm giấy trong thử thách Xây cầu giấy và ghi nhận nhật ký thử nghiệm tại lớp.'
-    },
-    {
-      id: 'nguyen-van-trong-tin',
-      name: 'Nguyễn Văn Trọng Tín',
-      shortName: 'Trọng Tín',
-      mssv: '26127463',
-      classCode: '26C10',
-      email: '26127463@student.hcmus.edu.vn',
-      roleShort: 'Thành viên · Ý tưởng & UX',
-      roleFull: 'Thành viên – Phát triển ý tưởng sản phẩm & Trải nghiệm người dùng',
-      accent: '#f97316',
-      avatar: 'assets/images/member-tin.jpg',
-      bio: 'Đóng góp ý tưởng cốt lõi về cơ chế "Lật mặt là chạy", thiết kế luồng tương tác nút bấm vật lý, trải nghiệm E-ink và hoàn thiện tài liệu quy tắc vận hành nhóm.',
-      skills: ['Tư duy thiết kế sản phẩm (UX)', 'Lập kế hoạch & Điều phối nội dung', 'Sáng tạo giải pháp', 'Làm việc nhóm linh hoạt'],
-      hobbies: ['Khám phá đồ công nghệ tối giản', 'Bóng đá & thể thao ngoài trời', 'Xem phim khoa học viễn tưởng'],
-      motto: '“Công nghệ tốt nhất là công nghệ biến mất khỏi tầm mắt để bạn toàn tâm với việc đang làm.”',
-      contributions: [
-        'Đề xuất cơ chế tương tác vật lý không cần ứng dụng điện thoại: lật mặt kích hoạt chế độ, viền LED báo trạng thái.',
-        'Hoàn thiện hướng dẫn sử dụng chi tiết 5 chế độ + mặt E-ink và soạn thảo Hợp đồng thành lập nhóm (Team Charter).',
-        'Tham gia thiết kế cấu trúc thông tin cho mục Giới thiệu nhóm và Kế hoạch giao tiếp.'
-      ],
-      classActivityRole: 'Chế tạo giàn tam giác chịu lực trong thử thách Xây cầu giấy và lắp ráp khung ống hút bảo vệ trứng.'
+      classActivityRole: 'Điều phối thời gian thi đấu, phân chia công đoạn gấp sóng giấy & lắp ráp trụ cầu trong thử thách Xây cầu giấy và kiểm thử Thả trứng.'
     },
     {
       id: 'nguyen-phuoc-bao',
@@ -264,179 +199,328 @@ window.CHRONO_DATA = {
       shortName: 'Phước Bảo',
       mssv: '26127048',
       classCode: '26C10',
-      email: '26127048@student.hcmus.edu.vn',
-      roleShort: 'Thành viên · Kiểm thử & Media',
-      roleFull: 'Thành viên – Kiểm thử giải pháp, Tư liệu & Thư viện hoạt động',
+      email: 'phuocbao13012008@gmail.com',
+      roleShort: 'Thư ký · Kịch bản & Media',
+      roleFull: 'Thư ký – Ghi chép biên bản họp, Kịch bản Video/Animation & Website',
       accent: '#a78bfa',
       avatar: 'assets/images/member-bao.jpg',
-      bio: 'Phụ trách ghi lại tư liệu hình ảnh các hoạt động trên lớp, kiểm thử trải nghiệm website trên nhiều thiết bị và tổng hợp bài học rút ra sau từng thử thách nhóm.',
-      skills: ['Kiểm thử UI/UX đa thiết bị', 'Biên tập hình ảnh & Tư liệu', 'Quản lý biên bản họp', 'Hỗ trợ kỹ thuật'],
-      hobbies: ['Nhiếp ảnh di động', 'Chơi game chiến thuật', 'Nghe nhạc Acoustic'],
-      motto: '“Mỗi lần thử nghiệm thất bại trong lớp học là một dữ liệu quý giá cho sản phẩm thật.”',
+      bio: 'Thư ký chính thức của Nhóm 02 – Cay 5 môn, đồng hành ghi nhận đầy đủ 7 biên bản họp nhóm, xây dựng kịch bản thuyết trình – video – animation, lồng tiếng sản phẩm, tham gia hoàn thiện Website và rà soát chính tả toàn bộ báo cáo.',
+      skills: ['Thư ký & Biên bản chuyên nghiệp', 'Viết kịch bản Video & Animation', 'Lồng tiếng & Kiểm duyệt nội dung', 'Hỗ trợ Website & Quản lý tư liệu'],
+      hobbies: ['Nhiếp ảnh & quay dựng tư liệu', 'Viết kịch bản sáng tạo', 'Nghe nhạc Acoustic'],
+      motto: '“Ghi chép minh bạch và chuẩn bị kịch bản kỹ lưỡng giúp cả nhóm luôn đi đúng quỹ đạo.”',
       contributions: [
-        'Lưu trữ, phân loại tư liệu hoạt động trên lớp (Xây cầu giấy, Thả trứng, họp nhóm đồ án).',
-        'Kiểm thử giao diện website trên máy tính và điện thoại, rà soát lỗi hiển thị và chính tả nội dung.',
-        'Ghi chép biên bản họp tuần cuối tuần và theo dõi danh sách công việc đã hoàn thành của 5 thành viên.'
+        'Đảm nhận vai trò Thư ký cuộc họp (ký xác nhận toàn bộ 7 Biên bản họp nhóm từ 21/10 đến 29/11/2026).',
+        'Lên script thuyết trình, chuẩn bị danh sách thiết bị & bối cảnh quay, viết kịch bản cho cả phương án quay phim và animation vẽ tay.',
+        'Tham gia hoàn thiện Website, thực hiện lồng tiếng & kiểm duyệt video hoàn chỉnh, viết chương Kết quả – Kết luận và soát lỗi chính tả cuốn báo cáo.'
       ],
-      classActivityRole: 'Thực hiện kiểm tra chịu tải thử thách Xây cầu giấy và trực tiếp thả thử nghiệm khung bảo vệ ở Thử thách Thả trứng.'
+      classActivityRole: 'Ghi nhận tư liệu ảnh/video các thử thách tại lớp (Xây cầu giấy, Thả trứng) và trực tiếp tham gia thử nghiệm thả trứng thực tế.'
+    },
+    {
+      id: 'huynh-thi-thanh-van',
+      name: 'Huỳnh Thị Thanh Vân',
+      shortName: 'Thanh Vân',
+      mssv: '26127498',
+      classCode: '26C10',
+      email: 'tvan250608@gmail.com',
+      roleShort: 'Thành viên · 3D, Animation & Poster',
+      roleFull: 'Thành viên – Thiết kế 3D Blender, Vẽ Animation & Poster',
+      accent: '#3b82f6',
+      avatar: 'assets/images/member-van.jpg',
+      bio: 'Thành viên chủ lực về mỹ thuật và tạo hình của Nhóm 02: lên ý tưởng sản phẩm, trực tiếp dựng và lên màu mô hình 3D CHRONO CUBE trên Blender, thiết kế Poster chính thức, vẽ tay video Animation và định dạng cuốn báo cáo.',
+      skills: ['Thiết kế 3D (Blender)', 'Vẽ tay Animation', 'Thiết kế Poster & Nhận diện', 'Phân tích sản phẩm & Trình bày báo cáo'],
+      hobbies: ['Vẽ minh họa & hoạt hình 2D', 'Thiết kế đồ họa tối giản', 'Nghe nhạc Lo-fi khi làm việc'],
+      motto: '“Thiết kế tốt không chỉ để ngắm nhìn, mà để giải quyết một vấn đề có thật một cách tinh tế.”',
+      contributions: [
+        'Lên ý tưởng sản phẩm CHRONO CUBE, hoàn thiện bộ tài liệu phân tích 3 vấn đề cốt lõi & 5 phương pháp quản lý thời gian.',
+        'Dựng mô hình 3D Blender (file .blend / .stl), phối hợp lên màu mô hình và thiết kế Poster truyền thông CHRONO CUBE 5-in-1.',
+        'Thực hiện vẽ tay toàn bộ khung hình Animation, bàn giao tài nguyên dựng video và viết/định dạng phần Thiết kế 3D & Animation trong báo cáo.'
+      ],
+      classActivityRole: 'Đề xuất ý tưởng kết cấu cho thử thách Xây cầu giấy và thiết kế khung giảm chấn trong Thử thách Thả trứng.'
+    },
+    {
+      id: 'nguyen-tuan-anh',
+      name: 'Nguyễn Tuấn Anh',
+      shortName: 'Tuấn Anh',
+      mssv: '26127026',
+      classCode: '26C10',
+      email: 'nguyentuananh26082008@gmail.com',
+      roleShort: 'Thành viên · Sitemap, Web & Nội dung',
+      roleFull: 'Thành viên – Nghiên cứu nội dung, Sitemap, Website & Slide',
+      accent: '#3867d6',
+      avatar: 'assets/images/member-anh.jpg',
+      bio: 'Thành viên phụ trách mảng nội dung học thuật, cùng xây dựng Sitemap và hoàn thiện Website nhóm, đồng thời tổng hợp tài liệu báo cáo và thiết kế Slide thuyết trình cuối kỳ.',
+      skills: ['Nghiên cứu & Biên tập nội dung', 'Thiết kế Sitemap & Website', 'Thiết kế Slide & Thuyết trình', 'Tư duy phản biện'],
+      hobbies: ['Đọc sách tâm lý học & khoa học', 'Chơi cờ vua', 'Khám phá không gian tự học yên tĩnh'],
+      motto: '“Hiểu đúng cơ chế vận hành của bộ não là bước đầu tiên để làm chủ thời gian.”',
+      contributions: [
+        'Hoàn thành xuất sắc (trước thời hạn) toàn bộ nội dung học thuật về các phương pháp quản lý thời gian tích hợp trong CHRONO CUBE.',
+        'Cùng Trưởng nhóm phác thảo, tinh chỉnh Sitemap Website và tham gia xây dựng hoàn thiện giao diện trang web nhóm.',
+        'Tổng hợp nội dung, hoàn thiện Slide thuyết trình cuối kỳ và viết chương Thiết kế – Xây dựng Website trong cuốn báo cáo.'
+      ],
+      classActivityRole: 'Đại diện nhóm thuyết trình trên lớp, tính toán cân bằng tải trọng giấy trong thử thách Xây cầu giấy.'
+    },
+    {
+      id: 'nguyen-van-trong-tin',
+      name: 'Nguyễn Văn Trọng Tín',
+      shortName: 'Trọng Tín',
+      mssv: '26127463',
+      classCode: '26C10',
+      email: 'trongtinnguyenvan@gmail.com',
+      roleShort: 'Thành viên · Mô hình 3D & Video',
+      roleFull: 'Thành viên – Dựng/lên màu mô hình 3D, Nhãn 6 mặt & Dựng Video',
+      accent: '#f97316',
+      avatar: 'assets/images/member-tin.jpg',
+      bio: 'Thành viên đảm nhận khâu hiện thực hóa sản phẩm và hậu kỳ truyền thông: thiết kế bộ nhãn giao diện 6 mặt, đồng dựng và lên màu hoàn thiện mô hình 3D, dựng/edit video Animation kèm âm thanh – hiệu ứng.',
+      skills: ['Dựng & Lên màu 3D', 'Thiết kế giao diện 6 mặt E-ink', 'Dựng Video & Xử lý âm thanh', 'Thuyết trình & Làm việc nhóm'],
+      hobbies: ['Khám phá đồ công nghệ tối giản', 'Chỉnh sửa video & hiệu ứng', 'Thể thao ngoài trời'],
+      motto: '“Công nghệ tốt nhất là công nghệ biến mất khỏi tầm mắt để bạn toàn tâm với việc đang làm.”',
+      contributions: [
+        'Thiết kế bộ nhãn giao diện E-ink 6 mặt cho các chế độ Pomodoro, 52/17, Marathon, Timeboxing, Flowtime.',
+        'Cùng Thanh Vân dựng mô hình 3D và hoàn thiện khâu lên màu mô hình chính thức đúng tiến độ.',
+        'Đảm nhận dựng/edit video Animation, ghép âm thanh – hiệu ứng và viết phần Quy trình dựng video, chèn hình minh họa cho cuốn báo cáo.'
+      ],
+      classActivityRole: 'Cùng nhóm thuyết trình trên lớp, trực tiếp cuộn trụ giấy, gia cố mối nối băng keo cầu giấy và lắp khung bảo vệ trứng.'
     }
   ],
 
-  /* Class Activities Albums (Requirement 2.4) */
+  /* Class Activities Albums (Real Classroom Photos + Real Egg-Drop Video + Real Meet Photos) */
   activities: [
     {
       id: 'paper-bridge',
       tabLabel: 'Thử thách Xây cầu giấy',
-      badge: 'Hoạt động 01 · Tư duy kết cấu & Phối hợp',
+      badge: 'Hoạt động 01 · Ảnh thực tế tại lớp',
       title: 'Thử thách Xây cầu giấy chịu tải',
-      date: 'Tuần học Kỹ năng mềm · Lớp 26C10',
+      date: 'Buổi thực hành Kỹ năng mềm · Lớp 26C10',
       summary:
-        'Chỉ với giấy báo, băng keo và thời gian giới hạn tại lớp, Nhóm 02 phải thiết kế và lắp ráp một cây cầu bắc qua khoảng trống có khả năng chịu tải lớn nhất có thể.',
+        'Chỉ với giấy báo, băng keo và thời gian giới hạn ngay tại giảng đường, Nhóm 02 đã thiết kế và hoàn thiện cây cầu giấy với mặt cầu gấp nếp zích-zắc tăng độ cứng kết hợp hệ thống chân trụ cuộn tròn chịu lực.',
       objective:
         'Rèn luyện tư duy thiết kế kỹ thuật dưới áp lực thời gian, phân chia công đoạn sản xuất song song và kiểm định giả thuyết bằng thử nghiệm thực tế.',
       process:
-        'Nhóm thống nhất phương án cuộn ống giấy hình trụ kết hợp giàn tam giác (truss) ở hai bên thành cầu để phân tán lực nén. Các thành viên chia 3 tổ: đo cắt – cuộn trụ lõi chắc – lắp ráp mối nối băng keo và thử tải tăng dần.',
+        'Nhóm thống nhất phương án gấp sóng (accordion) nhiều lớp cho mặt dầm cầu để chống võng kết hợp 6 trụ giấy báo cuộn chặt bọc băng keo phân đều ở hai đầu và giữa nhịp cầu, kèm thanh giằng ngang chống xoắn.',
       lessons:
-        'Bản vẽ thống nhất ngay từ 5 phút đầu giúp tiết kiệm hơn 40% thời gian chỉnh sửa. Sức bền cây cầu phụ thuộc mạnh vào các điểm nối — cũng giống như hiệu suất nhóm phụ thuộc vào cách giao tiếp giữa các mắt xích.',
+        'Bản phác thảo kết cấu thống nhất ngay từ những phút đầu giúp tránh lãng phí giấy và băng keo. Độ chịu tải của cầu nằm ở cách phân bổ trụ đỡ và mối dán — giống như hiệu suất nhóm phụ thuộc vào sự liên kết ăn ý giữa các thành viên.',
       photos: [
         {
-          src: 'assets/images/activity-bridge-1.svg',
-          caption: 'Đo đạc kích thước nhịp cầu, cắt giấy báo và cuộn ống trụ tăng độ cứng dọc.'
+          src: 'assets/images/activity-bridge-1.jpg',
+          caption: 'Góc nhìn ngang cây cầu giấy hoàn chỉnh của Nhóm 02: mặt cầu gấp nếp nhiều lớp chịu lực kết hợp hệ trụ giấy cuộn chặt gia cố băng keo.'
         },
         {
-          src: 'assets/images/activity-bridge-2.svg',
-          caption: 'Lắp ráp giàn cầu tam giác hoàn chỉnh và kiểm tra khả năng chịu tải tại lớp.'
+          src: 'assets/images/activity-bridge-2.jpg',
+          caption: 'Góc nhìn chéo toàn bộ nhịp cầu trên bàn học cùng bản phác thảo sơ đồ tính toán ngay tại lớp Kỹ năng mềm.'
         }
-      ]
+      ],
+      videos: []
     },
     {
       id: 'egg-drop',
       tabLabel: 'Thử thách Thả trứng',
-      badge: 'Hoạt động 02 · Sáng tạo & Quản trị rủi ro',
+      badge: 'Hoạt động 02 · Video thực tế tại lớp',
       title: 'Thử thách Thả trứng an toàn',
-      date: 'Tuần học Kỹ năng mềm · Lớp 26C10',
+      date: 'Buổi thực hành Kỹ năng mềm · Lớp 26C10',
       summary:
-        'Thiết kế khung bảo vệ từ ống hút nhựa và băng keo để quả trứng sống nguyên vẹn khi thả rơi tự do từ độ cao quy định ngay tại lớp học.',
+        'Khoảnh khắc thử nghiệm thực tế khung bảo vệ quả trứng do Nhóm 02 chế tạo ngay tại lớp học — kiểm chứng trực tiếp khả năng hấp thụ xung lực rơi tự do.',
       objective:
-        'Thực hành phương pháp động não (Brainstorming), giải quyết vấn đề sáng tạo với vật liệu giới hạn và phản biện chọn phương án tối ưu.',
+        'Thực hành động não sáng tạo (Brainstorming), giải quyết vấn đề với vật liệu hạn chế và kiểm chứng giải pháp bằng thử nghiệm thực tế.',
       process:
-        'Từ 3 ý tưởng ban đầu (dù hãm, hộp đệm dày, khung đa diện), nhóm chọn thiết kế lồng tứ diện/bát diện bằng ống hút treo quả trứng ở tâm nhằm phân tán xung lực va chạm theo nhiều hướng thay vì truyền thẳng vào vỏ trứng.',
+        'Nhóm cùng thảo luận các phương án hấp thụ lực va chạm, cân đối trọng tâm khung bảo vệ để giữ quả trứng cố định ở lõi an toàn trước khi tiến hành thả rơi từ độ cao quy định trước cả lớp.',
       lessons:
-        'Đừng vội chọn giải pháp phức tạp nhất: một cấu trúc nhẹ, cân đối trọng tâm và biết hấp thụ lực tốt luôn hiệu quả hơn việc bọc thật dày. Khả năng lắng nghe phản biện giúp nhóm tránh điểm yếu ở phần đáy khung.',
-      photos: [
+        'Thực nghiệm trực tiếp mang lại phản hồi trung thực nhất: tinh thần dám thử nghiệm, phối hợp nhịp nhàng và biết rút kinh nghiệm nhanh là yếu tố cốt lõi cho cả hoạt động lớp lẫn đồ án CHRONO CUBE.',
+      photos: [],
+      videos: [
         {
-          src: 'assets/images/activity-egg-1.svg',
-          caption: 'Thiết kế khung bảo vệ bằng ống hút – băng keo theo mô hình giảm chấn đa hướng.'
-        },
-        {
-          src: 'assets/images/activity-egg-2.svg',
-          caption: 'Khoảnh khắc thả thử nghiệm thực tế tại lớp và kiểm tra kết quả quả trứng.'
+          src: 'assets/videos/egg-drop-test.mov',
+          title: 'Video thử nghiệm thực tế Thử thách Thả trứng tại lớp 26C10',
+          caption: 'Ghi hình trực tiếp khoảnh khắc thả khung bảo vệ trứng của Nhóm 02 – Cay 5 môn tại giảng đường.'
         }
       ]
     },
     {
       id: 'project-meetings',
       tabLabel: 'Họp nhóm & Đồ án',
-      badge: 'Hoạt động 03 · Triển khai CHRONO CUBE',
-      title: 'Các buổi họp nhóm & Phát triển CHRONO CUBE',
-      date: 'Hàng tuần · Học kỳ 2025–2026',
+      badge: 'Hoạt động 03 · 07 buổi họp trực tuyến',
+      title: 'Các buổi họp nhóm triển khai CHRONO CUBE',
+      date: '21/10/2026 – 29/11/2026 · Google Meet',
       summary:
-        'Chuỗi buổi họp định kỳ cuối tuần (trực tuyến qua Google Meet/Discord và trực tiếp tại trường) để chốt ý tưởng, dựng 3D, thiết kế Poster và phát triển website.',
+        'Hình ảnh ghi lại các buổi họp định kỳ hàng tuần qua Google Meet (21h30–22h30 / 22h30–23h59) với đầy đủ 5 thành viên để chốt Biên bản thành lập nhóm, thống nhất ý tưởng CHRONO CUBE, nghiệm thu mô hình 3D, Website và Video Animation.',
       objective:
-        'Duy trì nhịp độ làm việc ổn định, đồng bộ thiết kế giữa các mảng 3D – Poster – Nội dung – Website và đảm bảo mọi mốc nộp đúng hạn.',
+        'Duy trì nhịp độ làm việc ổn định suốt 7 tuần liên tục, đánh giá công việc từng kỳ họp trước và phân công minh bạch cho giai đoạn tiếp theo.',
       process:
-        'Mỗi buổi họp đều có agenda trước 24 giờ, phân rõ người phụ trách từng hạng mục (RACI thu gọn), chốt bản dựng 3D Blender và cập nhật tiến độ trực tiếp lên Google Drive và GitHub.',
+        'Mỗi buổi họp đều do Trưởng nhóm Hoàng Nguyễn Phú Minh điều hành, Thư ký Nguyễn Phước Bảo ghi biên bản chính thức (7 bản PDF có chữ ký xác nhận), cùng chia sẻ màn hình rà soát Overleaf LaTeX, Blender 3D, Gantt chart và Website.',
       lessons:
-        'Áp dụng chính các phương pháp trong CHRONO CUBE (như Timeboxing 30 phút cho mỗi phiên họp) giúp cuộc họp không lan man và luôn kết thúc bằng danh sách hành động cụ thể.',
+        'Duy trì thói quen họp cố định hàng tuần kèm biên bản đánh giá rõ từng đầu việc (Tốt / Đúng tiến độ / Cần sửa) giúp nhóm sửa kịp hướng đi ngay từ buổi 2 và hoàn thành đúng hạn toàn bộ sản phẩm.',
       photos: [
         {
-          src: 'assets/images/activity-meeting-1.svg',
-          caption: 'Phiên họp brainstorm ý tưởng 5 phương pháp quản lý thời gian & vẽ Sitemap website.'
+          src: 'assets/images/meeting-session-1.png',
+          caption: 'Buổi họp rà soát trực tiếp Biên bản thành lập nhóm soạn bằng LaTeX trên Overleaf qua Google Meet.'
         },
         {
-          src: 'assets/images/activity-meeting-2.svg',
-          caption: 'Rà soát mô hình 3D Blender, tinh chỉnh Poster và kiểm thử giao diện website.'
+          src: 'assets/images/team-group-meet.png',
+          caption: 'Đầy đủ 5 thành viên Nhóm 02 – Cay 5 môn họp trực tuyến rà soát tiến độ mô hình 3D, Website và Video Animation (Buổi họp lần 5).'
+        },
+        {
+          src: 'assets/images/meeting-session-2.png',
+          caption: 'Khoảnh khắc trao đổi sôi nổi và phân công công việc trong phiên họp tối trên Google Meet.'
         }
-      ]
+      ],
+      videos: []
     }
   ],
 
-  /* Team Charter, Working Rules & Communication Plan (Requirement 2.5) */
+  /* Team Charter, Working Rules, Communication Plan & 7 Real Signed Meeting Minutes PDFs */
   governance: {
+    foundingPhoto: 'assets/images/meeting-session-1.png',
+    foundingCaption:
+      'Ảnh chụp buổi họp thông qua Biên bản thành lập nhóm (gồm 4 mục: Thông tin nhóm, Các nguyên tắc làm việc, Kế hoạch trao đổi và Quy tắc thưởng – phạt) soạn thảo bằng LaTeX trên Overleaf.',
+
     charter: [
       {
-        num: 'Điều 01',
-        title: 'Cam kết mục tiêu & Tinh thần chung',
+        num: 'Mục I',
+        title: 'Thông tin nhóm & Cơ cấu tổ chức',
         items: [
-          'Cả 5 thành viên Nhóm 02 – Cay 5 môn cùng hướng đến sản phẩm đồ án CHRONO CUBE hoàn chỉnh, sáng tạo và trung thực học thuật.',
-          'Mọi thành viên đều có quyền đề xuất ý tưởng, đặt câu hỏi phản biện trên tinh thần xây dựng và biểu quyết công bằng theo nguyên tắc đa số (≥ 3/5).'
+          'Nhóm 02 – Cay 5 môn (Lớp 26C10, môn Kỹ năng mềm – Thực hành, Khoa CNTT, ĐH Khoa học Tự nhiên – ĐHQG-HCM).',
+          'Cơ cấu điều hành thống nhất: 01 Trưởng nhóm (Hoàng Nguyễn Phú Minh – 26127283), 01 Thư ký (Nguyễn Phước Bảo – 26127048) và 03 Thành viên (Huỳnh Thị Thanh Vân, Nguyễn Tuấn Anh, Nguyễn Văn Trọng Tín).'
         ]
       },
       {
-        num: 'Điều 02',
-        title: 'Trách nhiệm & Quyền lợi thành viên',
+        num: 'Mục II',
+        title: 'Các nguyên tắc làm việc của nhóm',
         items: [
-          'Nhóm trưởng điều phối lịch họp, tổng hợp tiến độ, kết nối giảng viên và hỗ trợ tháo gỡ vướng mắc kịp thời.',
-          'Thành viên chủ động hoàn thành phần việc được giao đúng tiêu chuẩn chất lượng, báo sớm ít nhất 24 giờ nếu gặp khó khăn kỹ thuật.',
-          'Mọi đóng góp đều được ghi nhận minh bạch trong nhật ký công việc và phản ánh công bằng vào điểm đánh giá chéo cuối kỳ.'
+          'Những điều thành viên phải làm: Tham gia họp đúng giờ, hoàn thành đúng hạn công việc được giao và chủ động cập nhật tiến độ cho nhóm.',
+          'Những điều thành viên không được làm: Trễ deadline không báo trước, thiếu tôn trọng góp ý của đồng đội hoặc tự ý thay đổi hạng mục chung khi chưa thống nhất.',
+          'Những điều khuyến khích: Chủ động đề xuất ý tưởng mới, hỗ trợ kiểm tra chéo (peer review) cho các thành viên khác trước mỗi mốc nộp.'
         ]
       },
       {
-        num: 'Điều 03',
-        title: 'Sở hữu chung & Minh bạch tài nguyên',
+        num: 'Mục III',
+        title: 'Kế hoạch trao đổi & Họp định kỳ',
         items: [
-          'Toàn bộ file nguồn (Blender 3D, Poster, hình ảnh, văn bản, source code web) được lưu trữ tập trung trên Google Drive và GitHub của nhóm.',
-          'Đặt tên file rõ ràng theo quy ước phiên bản để mọi thành viên có thể tra cứu, kiểm tra và kế thừa bất cứ lúc nào.'
+          'Duy trì họp trực tuyến cố định vào cuối tuần qua Google Meet (21h30–22h30) để đánh giá kết quả kỳ họp trước và phân công giai đoạn tiếp theo.',
+          'Mọi buổi họp đều được Thư ký lập Biên bản họp nhóm chính thức (file PDF có chữ ký Trưởng nhóm và Thư ký) và lưu tập trung trên Google Drive.'
         ]
       },
       {
-        num: 'Điều 04',
-        title: 'Cơ chế xử lý vi phạm & Giải quyết xung đột',
+        num: 'Mục IV',
+        title: 'Quy tắc thưởng và phạt minh bạch',
         items: [
-          'Mức 1 (Nhắc nhở): Trễ deadline nội bộ lần đầu hoặc vắng họp không báo trước — nhóm trưởng trao đổi riêng và hỗ trợ sắp xếp lại tiến độ.',
-          'Mức 2 (Cảnh báo): Tái phạm lần 2 hoặc nộp sản phẩm sơ sài — ghi nhận biên bản họp nhóm và yêu cầu bổ sung phần việc bù đắp trong 48 giờ.',
-          'Mức 3 (Điều chỉnh đánh giá): Không hợp tác kéo dài ảnh hưởng tiến độ chung — cả nhóm họp biểu quyết minh bạch điều chỉnh tỷ trọng đóng góp và báo cáo GVHD.'
+          'Quy tắc thưởng: Ghi nhận đánh giá "Tốt" / "Hoàn thành trước thời hạn" trực tiếp vào bảng đánh giá biên bản họp tuần và điểm đánh giá chéo cuối kỳ.',
+          'Quy tắc phạt: Nhắc nhở riêng khi trễ hạn lần đầu; yêu cầu chỉnh sửa/bổ sung nếu sản phẩm chưa đạt yêu cầu (như tinh thần tự đánh giá thẳng thắn ở Biên bản lần 2 & 4); tái phạm nhiều lần sẽ biểu quyết điều chỉnh mức độ đóng góp.'
         ]
       }
     ],
+
     rules: [
       {
-        title: 'Kỷ luật Deadline (Quy tắc -24 giờ)',
-        desc: 'Mọi hạng mục đều đặt mốc hoàn thành nội bộ sớm hơn hạn nộp chính thức tối thiểu 24 giờ để có thời gian rà soát, ghép nối và kiểm thử tổng thể.'
+        title: 'Đánh giá chéo công việc mỗi tuần',
+        desc: 'Đầu mỗi buổi họp tuần đều có bảng nghiệm thu kết quả kỳ trước (Đã hoàn thành / Chưa hoàn thành & nhận xét Tốt / Cần chỉnh sửa) đảm bảo mọi vấn đề được xử lý ngay.'
       },
       {
-        title: 'Thời gian họp định kỳ ngắn gọn',
-        desc: 'Mỗi phiên họp giới hạn 45–60 phút (áp dụng Timeboxing), có nội dung chuẩn bị trước và chốt biên bản gồm: Việc cần làm – Người phụ trách – Thời hạn.'
+        title: 'Kỷ luật Deadline & Gantt Chart',
+        desc: 'Toàn bộ tiến độ từ Sitemap, 3D Blender, Animation, Website đến Báo cáo đều bám sát Gantt Chart và đặt hạn nội bộ trước mốc nộp trên lớp.'
       },
       {
-        title: 'Tiêu chuẩn nộp sản phẩm (Definition of Done)',
-        desc: 'Sản phẩm nộp phải đúng định dạng yêu cầu, không lỗi chính tả, có chú thích rõ ràng và đã được ít nhất 1 thành viên khác kiểm tra chéo (peer review).'
+        title: 'Tiêu chuẩn chất lượng đầu ra',
+        desc: 'Bất kỳ hạng mục nào chưa đạt thẩm mỹ hoặc chưa đúng yêu cầu (như bản Mindmap/Sitemap đợt đầu) đều được cả nhóm thẳng thắn góp ý làm lại đến khi hoàn thiện.'
       },
       {
-        title: 'Văn hóa tôn trọng & Phản biện văn minh',
-        desc: 'Phản biện vào ý tưởng và giải pháp, không công kích cá nhân. Mọi góp ý đều đi kèm ít nhất một đề xuất cải thiện cụ thể.'
+        title: 'Văn hóa tôn trọng & Đồng thuận',
+        desc: 'Mọi biên bản họp đều ghi nhận sự thống nhất của 5/5 thành viên và có đầy đủ chữ ký xác nhận của Trưởng nhóm và Thư ký cuộc họp.'
       }
     ],
+
     communication: [
       {
         channel: 'Zalo / Messenger',
-        purpose: 'Trao đổi nhanh hàng ngày, nhắc mốc deadline, cập nhật trạng thái công việc khẩn cấp.',
-        sla: 'Phản hồi trong vòng 4 giờ (tối đa 12 giờ); xác nhận đã đọc bằng reaction hoặc tin nhắn ngắn.'
+        purpose: 'Trao đổi nhanh hàng ngày, nhắc mốc deadline, cập nhật trạng thái công việc giữa tuần.',
+        sla: 'Phản hồi sớm trong ngày; xác nhận đã đọc bằng reaction hoặc tin nhắn ngắn.'
       },
       {
-        channel: 'Google Meet / Discord',
-        purpose: 'Họp nhóm trực tuyến cố định vào tối Thứ Bảy hoặc Chủ Nhật hàng tuần để rà soát tiến độ và demo sản phẩm.',
-        sla: 'Tham gia đúng giờ (sai số tối đa 5 phút); nếu bận đột xuất phải báo trước tối thiểu 3 giờ.'
+        channel: 'Google Meet',
+        purpose: 'Kênh họp nhóm trực tuyến chính thức (đã tổ chức đều đặn 7 buổi từ 21/10 đến 29/11/2026).',
+        sla: 'Họp cố định tối cuối tuần (21h30–22h30); tham dự đầy đủ 5/5 thành viên.'
       },
       {
-        channel: 'Google Drive',
-        purpose: 'Lưu trữ tài liệu học thuật, Poster, hình ảnh hoạt động trên lớp, biên bản họp và file Blender 3D.',
-        sla: 'Cập nhật ngay sau mỗi mốc hoàn thành theo cấu trúc thư mục chung của Nhóm 02.'
+        channel: 'Google Drive & Overleaf',
+        purpose: 'Lưu trữ 7 biên bản họp PDF, tài liệu LaTeX Biên bản thành lập nhóm, file 3D Blender, Poster và hình ảnh/video.',
+        sla: 'Cập nhật ngay sau mỗi buổi họp và trước thời hạn phân công.'
       },
       {
         channel: 'GitHub Repository',
-        purpose: 'Quản lý mã nguồn website CHRONO CUBE, theo dõi thay đổi và triển khai trực tiếp lên GitHub Pages.',
-        sla: 'Commit rõ ràng theo tính năng, kiểm tra chạy ổn định trước khi gộp vào nhánh chính.'
+        purpose: 'Lưu trữ mã nguồn Website CHRONO CUBE và triển khai công khai qua GitHub Pages.',
+        sla: 'Cập nhật theo từng mốc kiểm thử và đồng bộ ngay sau khi cả nhóm nghiệm thu.'
+      }
+    ],
+
+    /* 7 Official Signed Meeting Minutes PDFs */
+    meetingMinutes: [
+      {
+        id: 1,
+        title: 'Biên bản họp nhóm lần 1',
+        date: '21/10/2026',
+        time: '22h30 – 23h59',
+        place: 'Google Meet (5/5 thành viên)',
+        goal: 'Chỉnh sửa Biên bản thành lập nhóm theo góp ý giảng viên và khởi thảo ý tưởng Mindmap sản phẩm ban đầu.',
+        highlights: 'Thống nhất làm lại Biên bản thành lập nhóm, phân công thiết kế Mindmap và chuẩn bị kịch bản thuyết trình.',
+        pdf: 'assets/docs/bien-ban-hop-lan-1.pdf'
+      },
+      {
+        id: 2,
+        title: 'Biên bản họp nhóm lần 2',
+        date: '24/10/2026',
+        time: '22h30 – 23h59',
+        place: 'Google Meet (5/5 thành viên)',
+        goal: 'Thống nhất lại đề tài sản phẩm — chính thức khai sinh ý tưởng CHRONO CUBE.',
+        highlights: 'Chốt 3 vấn đề (Trì hoãn, Mất tập trung, Burnout) và đồng hồ tích hợp đa phương pháp (Pomodoro, 52/17, Timeboxing, Ultradian, Marathon, Flowtime).',
+        pdf: 'assets/docs/bien-ban-hop-lan-2.pdf'
+      },
+      {
+        id: 3,
+        title: 'Biên bản họp nhóm lần 3',
+        date: '01/11/2026',
+        time: '21h30 – 22h30',
+        place: 'Google Meet (5/5 thành viên)',
+        goal: 'Chốt thiết kế kỹ thuật 6 mặt E-ink + viền LED, kế hoạch truyền thông (Web – Poster – Video) và hậu cần quay.',
+        highlights: 'Phân công phác thảo Sitemap Website, bộ nhãn giao diện 6 mặt, phân tích 5 phương pháp và danh sách bối cảnh quay.',
+        pdf: 'assets/docs/bien-ban-hop-lan-3.pdf'
+      },
+      {
+        id: 4,
+        title: 'Biên bản họp nhóm lần 4',
+        date: '08/11/2026',
+        time: '21h30 – 22h30',
+        place: 'Google Meet (5/5 thành viên)',
+        goal: 'Chốt mô phỏng sản phẩm bằng file 3D (hướng in 3D), rà soát Sitemap mới và 2 phương án làm Video.',
+        highlights: 'Phân công dựng mô hình 3D & Poster (Thanh Vân, Trọng Tín), làm lại Sitemap & lập trình Website (Phú Minh, Tuấn Anh), viết kịch bản Video & Animation (Phước Bảo).',
+        pdf: 'assets/docs/bien-ban-hop-lan-4.pdf'
+      },
+      {
+        id: 5,
+        title: 'Biên bản họp nhóm lần 5',
+        date: '15/11/2026',
+        time: '21h30 – 22h30',
+        place: 'Google Meet (5/5 thành viên)',
+        goal: 'Nghiệm thu hoàn thành mô hình 3D, chốt phương án Video Animation vẽ tay và kiểm tra Gantt Chart.',
+        highlights: 'Chính thức chọn làm Video dạng Animation vẽ tay; phân công lên màu mô hình 3D, vẽ Animation và tiếp tục phát triển Website.',
+        pdf: 'assets/docs/bien-ban-hop-lan-5.pdf'
+      },
+      {
+        id: 6,
+        title: 'Biên bản họp nhóm lần 6',
+        date: '22/11/2026',
+        time: '21h30 – 22h30',
+        place: 'Google Meet (5/5 thành viên)',
+        goal: 'Nghiệm thu lên màu mô hình 3D chính thức, rà soát Website kịp mốc 23/11 và triển khai dựng/lồng tiếng Video.',
+        highlights: 'Chốt bản mô hình 3D hoàn chỉnh; phân công kiểm thử Website, hoàn thiện vẽ Animation, dựng/edit video & ghép âm thanh, lồng tiếng.',
+        pdf: 'assets/docs/bien-ban-hop-lan-6.pdf'
+      },
+      {
+        id: 7,
+        title: 'Biên bản họp nhóm lần 7',
+        date: '29/11/2026',
+        time: '21h30 – 22h30',
+        place: 'Google Meet (5/5 thành viên)',
+        goal: 'Nghiệm thu toàn bộ sản phẩm (Website, Animation, Video lồng tiếng) và phân công hoàn thiện cuốn Báo cáo đồ án.',
+        highlights: 'Đánh giá "Tốt" 5/5 đầu việc; chốt khung sườn báo cáo và phân chia viết chi tiết từng chương cùng định dạng & soát chính tả hạn 05/12/2026.',
+        pdf: 'assets/docs/bien-ban-hop-lan-7.pdf'
       }
     ]
   }
