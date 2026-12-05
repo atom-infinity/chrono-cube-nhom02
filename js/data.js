@@ -16,7 +16,7 @@ window.CHRONO_DATA = {
     classCode: '26C10',
     school: 'ĐH Khoa học Tự nhiên – ĐHQG-HCM (HCMUS)',
     advisors: 'Cô Lê Thu Thảo & Thầy Đặng Hoài Thương',
-    academicYear: '2025 – 2026',
+    academicYear: '2026 – 2027',
     groupPhoto: 'assets/images/team-group-meet.png',
     groupPhotoCaption:
       'Ảnh tập thể đầy đủ 5 thành viên Nhóm 02 – Cay 5 môn (Lớp 26C10) trong buổi họp trực tuyến Google Meet triển khai đồ án CHRONO CUBE.',
